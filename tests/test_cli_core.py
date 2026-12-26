@@ -175,3 +175,13 @@ class TestCareaCliCore(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DoctorUpdateCheckTests(unittest.TestCase):
+    def test_update_note_flags_newer_upstream(self) -> None:
+        from carea.upstream import update_note
+
+        self.assertIn("7.3.0", update_note("REA", "7.2.0", "7.2.0", "7.3.0") or "")
+        self.assertIn("older", update_note("REA", "6.10.1", "7.2.0", "7.2.0") or "")
+        self.assertIsNone(update_note("REA", "7.2.0", "7.2.0", "7.2.0"))
+        self.assertIsNone(update_note("REA", None, "7.2.0", None))
