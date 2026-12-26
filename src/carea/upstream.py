@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import subprocess
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -114,7 +115,7 @@ def check_mcp_config_file(path: Path, rea_version: str | None) -> list[dict[str,
                             {
                                 "severity": "WARN",
                                 "file": str(path),
-                                "message": f"Server {sname!r} omits REA_MCP_TOOL_CATALOG_PROFILE=hot-cold or REA_MCP_TOOL_FAMILIES (exposes full 264-tool catalog).",
+                                "message": f"Server {sname!r} omits REA_MCP_TOOL_CATALOG_PROFILE=hot-cold or REA_MCP_TOOL_FAMILIES (exposes the full 288-tool catalog (REA 7.2.0)).",
                             }
                         )
                 if "craft-anything" in low:
@@ -155,6 +156,31 @@ def check_mcp_config_file(path: Path, rea_version: str | None) -> list[dict[str,
                 }
             )
     return findings
+
+
+def fetch_latest_version(url: str, timeout_s: int = 4) -> str | None:
+    """Best-effort latest-version lookup; returns None offline/on any error."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "carea-doctor", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            doc = json.loads(resp.read().decode("utf-8", "replace"))
+    except Exception:
+        return None
+    for key in ("version", "tag_name"):
+        ver = parse_semver(str(doc.get(key) or ""))
+        if ver:
+            return ".".join(map(str, ver))
+    dist = doc.get("dist-tags") or {}
+    ver = parse_semver(str(dist.get("latest") or ""))
+    return ".".join(map(str, ver)) if ver else None
+
+
+def update_note(engine: str, installed: str | None, recommended: str, latest: str | None) -> str | None:
+    if latest and parse_semver(latest) and parse_semver(recommended) and parse_semver(latest) > parse_semver(recommended):
+        return f"{engine} {latest} is available upstream (carea pin: {recommended}); run the compatibility check before upgrading."
+    if installed and parse_semver(installed) and parse_semver(recommended) and parse_semver(installed) < parse_semver(recommended):
+        return f"{engine} {installed} is older than the carea-recommended {recommended}; upgrade for full tool coverage."
+    return None
 
 
 def run_doctor(
@@ -220,6 +246,29 @@ def run_doctor(
             ca_info["notes"].append(f"craft-anything-cli --version failed cleanly: {(err_v or out_v).strip()[:200]}")
     else:
         ca_info["notes"].append(f"craft-anything-cli not found on PATH (recommended: {ca_spec['recommended']})")
+
+    # Latest-version check (best-effort; silent offline) + missing-engine guidance.
+    rea_latest = fetch_latest_version("https://registry.npmjs.org/rea-agents/latest")
+    ca_latest = fetch_latest_version("https://api.github.com/repos/storytold/craft-anything/releases/latest")
+    rea_info["latest_upstream"] = rea_latest
+    ca_info["latest_upstream"] = ca_latest
+    for info, name, spec, latest in (
+        (rea_info, "REA", rea_spec, rea_latest),
+        (ca_info, "Craft Anything", ca_spec, ca_latest),
+    ):
+        note = update_note(name, info["version"], spec["recommended"], latest)
+        if note:
+            info["notes"].append(note)
+    if rea_info["status"] != "missing":
+        rea_info["notes"].append(
+            "Native binary decompile needs an external engine: install Ghidra (free) or Hopper/IDA, "
+            "or set REA_KUNA_COMMAND for Kuna; `rea doctor` lists what is missing."
+        )
+    if ca_info["status"] != "missing":
+        ca_info["notes"].append(
+            "Web UI study needs a Chromium-based browser engine and the browser toolset enabled "
+            "(`enable_toolset`); `craft-anything-cli doctor` reports engine:chromium when absent."
+        )
 
     config_findings: list[dict[str, str]] = []
     for cfg in client_configs or []:
