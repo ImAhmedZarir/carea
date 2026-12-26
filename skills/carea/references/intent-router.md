@@ -21,7 +21,7 @@ Configure automatic target intake for `/carea <target>` running **Stage 1 (`rea`
 | Preset | Engine(s) | Tool Footprint | Best For |
 | --- | --- | --- | --- |
 | **`carea-master`** | REA (`master`) + CA (`deep-full`) | Dynamic `hot-cold` REA + ALL 322 CA tools (`--deep --all-tools`) | Unrestricted single-session reverse engineering + full engine power |
-| **`rea-master`** | REA (`6.10.0+`) | `hot-cold` (5 initial + `discover_tools` -> 237+), 256M ASAR / 1G native / 2G capture limits | Atomic static/dynamic analysis across all 19 families |
+| **`rea-master`** | REA (`6.10.0+`) | `hot-cold` (5 initial + `discover_tools` -> 288), 256M ASAR / 1G native / 2G capture limits | Atomic static/dynamic analysis across all 19 families |
 | **`rea-all-families`** | REA | Explicit 19-family list (`direct` through `session`) with `compact`/`off` schemas | Older clients needing upfront tool lists without dynamic `discover_tools` |
 | **`ca-deep-full`** | Craft Anything | `--deep --all-tools` (all 322 tools / 17 toolsets) | Deep CA triage, game pak inspection, native/Apple/Solana sBPF/Frida/JEB |
 | **`ca-clean-room`** | Craft Anything | `--clean-room` (30 focused UI/build tools) | Default Stage 2 observable study & clean-room UI rebuilds |

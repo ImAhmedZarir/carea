@@ -1,6 +1,6 @@
 # `carea` Operational Modes (1–6) & Lane B Topologies
 
-> **Default `/carea <target>` Behavior (v1.3.0):** Running `/carea <target>` executes **Reverse-Engineer-Only Master Mode** first: **Stage 1 (`/rea` 237+ tools) -> Stage 2 (`/ca` 1:1 observable UI study only, NO `rebuild_start`) -> Stage 3 (`full-breakdown.md` + `architecture.md` + `design-system.md`)**. The six modes below apply when running deep verification (`/rea`), airlock workflows, or explicit opt-in rebuilds.
+> **Default `/carea <target>` Behavior (v1.3.0):** Running `/carea <target>` executes **Reverse-Engineer-Only Master Mode** first: **Stage 1 (`/rea` 288 tools) -> Stage 2 (`/ca` 1:1 observable UI study only, NO `rebuild_start`) -> Stage 3 (`full-breakdown.md` + `architecture.md` + `design-system.md`)**. The six modes below apply when running deep verification (`/rea`), airlock workflows, or explicit opt-in rebuilds.
 
 ---
 
