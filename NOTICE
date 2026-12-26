@@ -3,7 +3,7 @@ Copyright (c) 2026 Ahmed Ishtiaque Zarir
 
 carea is an independent, unofficial orchestration layer (agent skill pack,
 intent-routing guide, clean-room process protocol, and handoff schema) that
-coordinates two external reverse-engineering and reconstruction projects as
+coordinates three external reverse-engineering and reconstruction projects as
 separate dependencies. carea does not redistribute or vendor upstream source
 code, binaries, fonts, icons, or brand artwork.
 
@@ -51,8 +51,16 @@ Upstream Project Attribution Notices
    or binaries are bundled inside carea.
    -----------------------------------------------------------------------------
 
+3. API Anything
+   Author: goodnight000
+   Repository: https://github.com/goodnight000/api-anything
+   Website / Package: https://apianything.sh | npm: api-anything
+   Copyright (c) 2026 goodnight000
+   License: MIT License (see THIRD_PARTY_NOTICES.md).
+
 Affiliation Disclaimer:
 carea is an independent, unofficial community project. It is not affiliated
 with, sponsored by, certified by, or endorsed by morluto, the ArtCraft Team,
-or storytold. No ArtCraft Marks, raven icons, or REA logos are included in
+storytold, or goodnight000. No ArtCraft Marks, raven icons, REA logos, or
+API Anything brand artwork are included in
 or claimed by carea.

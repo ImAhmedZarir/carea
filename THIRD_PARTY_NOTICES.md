@@ -2,7 +2,7 @@
 
 `carea` itself contains only original documentation, agent skill files, process templates, and JSON schemas licensed by **Ahmed Ishtiaque Zarir** under the [MIT License](LICENSE) (excluding trademarks governed by [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt)).
 
-`carea` does **not** vendor, fork, or redistribute source code, binaries, fonts, icons, or brand artwork from **REA** or **Craft Anything**. Both upstream engines are installed separately by the user from their official sources and remain governed exclusively by their own licenses, copyrights, and notices preserved below.
+`carea` does **not** vendor, fork, or redistribute source code, binaries, fonts, icons, or brand artwork from **REA**, **Craft Anything**, or **API Anything**. All three upstream engines are installed separately by the user from their official sources and remain governed exclusively by their own licenses, copyrights, and notices preserved below.
 
 ---
 
@@ -295,6 +295,18 @@ SOFTWARE.
 
 ---
 
-## 3. Optional External Tools & Commercial Engines
+## 3. API Anything
+
+- **Author:** goodnight000
+- **Repository:** https://github.com/goodnight000/api-anything
+- **Website / Package:** https://apianything.sh | npm: `api-anything`
+- **License:** MIT License
+- **Upstream Documentation:** See the upstream `README.md` and `docs/` in
+  `goodnight000/api-anything` for its site catalog, operation format, and
+  self-healing behaviour. No API Anything source, site definitions, or brand
+  artwork are bundled inside carea; it is installed separately via npm
+  (`api-anything@0.12.0`) and coordinated as an external MCP/CLI engine.
+
+## 4. Optional External Tools & Commercial Engines
 
 When users enable optional backends inside **REA** or **Craft Anything** (such as Ghidra, Kuna, JADX, Apktool, Frida, GDB, LLDB, Rizin, Binwalk, Unblob, WABT, TShark, mitmproxy, sigrok-cli, ILSpy, Vineflower, or commercial tools such as **IDA Pro / Hex-Rays**, **Hopper Disassembler**, and **JEB**), those tools are obtained and licensed separately by the user. `carea` grants no rights, licenses, or activation keys for any external software.
