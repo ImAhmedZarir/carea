@@ -12,6 +12,7 @@ from pathlib import Path
 def render_markdown(matrix: dict) -> str:
     rea = matrix["engines"]["rea"]
     ca = matrix["engines"]["craft_anything"]
+    aa = matrix["engines"]["api_anything"]
     supported_handoffs = ", ".join(f"`{v}`" for v in matrix["handoff_schema_supported"])
 
     lines: list[str] = [
@@ -33,6 +34,10 @@ def render_markdown(matrix: dict) -> str:
         (
             f"| **[{ca['display_name']}]({ca['repository']})** | `{ca['package']}` (`{ca['binary']}`) | "
             f"`{ca['recommended']}` | `{ca['minimum_compatible']}` | Prebuilt binary or Rust toolchain | {ca['license']} — **{ca['maturity']}** |"
+        ),
+        (
+            f"| **[{aa['display_name']}]({aa['repository']})** | `{aa['package']}` (`{aa['binary']}`) | "
+            f"`{aa['recommended']}` | `{aa['minimum_compatible']}` | Node.js `>=22.13` (npm/npx) | {aa['license']} |"
         ),
         "",
         "## Supported Version Ranges",
@@ -61,6 +66,18 @@ def render_markdown(matrix: dict) -> str:
     lines.extend(
         [
             "",
+            "### API Anything (`api-anything`)",
+            "",
+            "| Range | Status | Behavior Notes |",
+            "| --- | --- | --- |",
+        ]
+    )
+    for row in aa["ranges"]:
+        lines.append(f"| `>={row['min']}, <{row['max_exclusive']}` | `{row['status']}` | {row['summary']} |")
+
+    lines.extend(
+        [
+            "",
             "## Observed Verification Evidence",
             "",
             "Instead of generic \"Tested with\" claims, the table below records exactly what was verified vs left unverified on the build environment:",
@@ -68,7 +85,7 @@ def render_markdown(matrix: dict) -> str:
         ]
     )
 
-    for key in ("rea", "craft_anything"):
+    for key in ("rea", "craft_anything", "api_anything"):
         eng = matrix["engines"][key]
         lines.append(f"### {eng['display_name']}")
         lines.append("")
@@ -84,7 +101,7 @@ def render_markdown(matrix: dict) -> str:
         [
             "## Running Local Compatibility Checks",
             "",
-            "Run the upstream verification script for your OS to compare locally installed `rea` and `craft-anything-cli` binaries against `compat/matrix.json`:",
+            "Run the upstream verification script for your OS to compare locally installed `rea`, `craft-anything-cli`, and `api-anything` binaries against `compat/matrix.json`:",
             "",
             "```bash",
             "# Linux / macOS / Git Bash",

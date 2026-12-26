@@ -2,7 +2,7 @@
 
 <!-- GENERATED FROM compat/matrix.json via `python scripts/render-compatibility.py`. DO NOT HAND-EDIT. -->
 
-`carea` target release **`1.4.0`** supports handoff schema versions `1.0.0`, `1.1.0` (current: `1.1.0`).
+`carea` target release **`1.5.0`** supports handoff schema versions `1.0.0`, `1.1.0` (current: `1.1.0`).
 All version bounds in `carea` (`carea doctor`, `scripts/verify-upstream.sh`, and `scripts/verify-upstream.ps1`) read [`compat/matrix.json`](../compat/matrix.json) as the single source of truth.
 
 ## Engine Version Matrix
@@ -11,6 +11,7 @@ All version bounds in `carea` (`carea doctor`, `scripts/verify-upstream.sh`, and
 | --- | --- | --- | --- | --- | --- |
 | **[REA](https://github.com/morluto/rea)** | `rea-agents` (`rea`) | `7.2.0` | `6.8.0` | `^22.23.4 || ^24.22.1 || >=26.12.1` | MIT |
 | **[Craft Anything](https://github.com/storytold/craft-anything)** | `craft-anything-cli` (`craft-anything-cli`) | `0.7.0` | `0.6.0` | Prebuilt binary or Rust toolchain | MIT OR Apache-2.0 — **early-alpha** |
+| **[API Anything](https://github.com/goodnight000/api-anything)** | `api-anything` (`api-anything`) | `0.12.0` | `0.12.0` | Node.js `>=22.13` (npm/npx) | MIT |
 
 ## Supported Version Ranges
 
@@ -28,6 +29,12 @@ All version bounds in `carea` (`carea doctor`, `scripts/verify-upstream.sh`, and
 | --- | --- | --- |
 | `>=0.7.0, <0.8.0` | `supported` | Recommended baseline, execution-verified 2026-12-26: clean-room MCP profile lists 31 tools, core_session_show reports clean_room: true; early alpha. |
 | `>=0.6.0, <0.7.0` | `supported` | Previous baseline; 322 CLI commands in 0.6.0, 303 engine tools / 320 total documented in 0.6.1 across 17 toolsets; early alpha. |
+
+### API Anything (`api-anything`)
+
+| Range | Status | Behavior Notes |
+| --- | --- | --- |
+| `>=0.12.0, <0.13.0` | `supported` | Recommended baseline, execution-verified 2026-12-26: CLI 0.12.0, MCP server lists 12 tools (list_sites, find_sites, find_context, list_operations, call_operation, call_batch, run_program, get_result, get_job, site_status, login, learn_site), bundled site catalog enumerated locally. |
 
 ## Observed Verification Evidence
 
@@ -69,9 +76,19 @@ Instead of generic "Tested with" claims, the table below records exactly what wa
   - Verified: `docs/tools.md`: 303 engine tools in 17 toolsets; `README.md`: 320 tools total; early alpha notice
   - Unverified on build host: Local `0.6.1` binary not installed on build host (host binary is `0.6.0`).
 
+### API Anything
+
+- **`0.12.0`** (`local-cli-and-live-mcp`):
+  - Verified: `npx -y api-anything@0.12.0 --version` -> `0.12.0` on Node v24.22.1 (2026-12-26)
+  - Verified: `api-anything --help` lists learn/call/resolve/capture/heal/verify/mcp/serve command surface
+  - Verified: `api-anything sites` enumerated the bundled site catalog (hacker-news, youtube, arxiv, ...) with per-site operation counts
+  - Verified: `api-anything mcp` stdio handshake OK; serverInfo api-anything 0.12.0; tools/list -> 12 tools
+  - Verified: `api-anything mcp --print-config` prints client MCP registration snippets
+  - Unverified on build host: Live `call hacker-news frontPage` data fetch: TLS handshake failed through the verification host's egress proxy (tier-1 error with retry guidance); catalog/resolve/MCP paths verified, live site data unverified on this host
+
 ## Running Local Compatibility Checks
 
-Run the upstream verification script for your OS to compare locally installed `rea` and `craft-anything-cli` binaries against `compat/matrix.json`:
+Run the upstream verification script for your OS to compare locally installed `rea`, `craft-anything-cli`, and `api-anything` binaries against `compat/matrix.json`:
 
 ```bash
 # Linux / macOS / Git Bash
