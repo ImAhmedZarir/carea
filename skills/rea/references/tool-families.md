@@ -1,8 +1,8 @@
-# REA Tool Families & Verified Presets (`rea-agents 6.10.1`)
+# REA Tool Families & Verified Presets (`rea-agents 7.2.0`, families verified in 6.10.1)
 
 ## 1. Verified `TOOL_FAMILY_IDS`
 
-From `rea-agents` `6.10.1` (`src/contracts/toolFamilyIds.ts`):
+From `rea-agents` (families verified in `6.10.1`, catalog re-verified in `7.2.0`: 288 MCP tools) (`src/contracts/toolFamilyIds.ts`):
 
 `direct`, `enhanced`, `native`, `artifact`, `managed`, `firmware`, `uefi`, `android`, `pcap`, `flutter`, `frida`, `apktool`, `jeb`, `adb`, `browser`, `electron`, `javascript-runtime`, `application`, `session`
 

@@ -6,7 +6,7 @@ Fast diagnostics and recovery when MCP tools, external providers, or large-targe
 
 - Run `rea doctor --json` (or `binary_session` with `{"detail": "complete"}`) when a specific provider (`ghidra`, `ida`, `kuna`, `jadx`, `jeb`, `frida`, `rizin`, `gdb`, `wabt`, `tshark`, `sigrok`, `desktop_build`) reports unavailable.
 - **Hot-Cold Schema Efficiency (`>=6.10.0`):** Use `REA_MCP_TOOL_CATALOG_PROFILE=hot-cold` + `REA_MCP_INPUT_SCHEMA_PROFILE=compact` + `REA_MCP_OUTPUT_SCHEMA_PROFILE=off` (`full` output/input profiles are rejected on `6.10.0+`). Call `discover_tools` to materialize specific tool families on demand.
-- **Missing Global CLI Fallback:** Replace `rea` with `npx -y rea-agents@latest <command> ... --json` using absolute target paths.
+- **Missing Global CLI Fallback:** Replace `rea` with `npx -y rea-agents@7.2.0 <command> ... --json` using absolute target paths.
 
 ## 2. Client Timeout vs Server/Provider Timeout
 
