@@ -13,7 +13,7 @@ Separating raw analysis outputs (`analyst-evidence/`), sanitized behavioral spec
 Starting in `rea-agents` `6.10.0`, REA intentionally removed `full` input and output schema profiles (`compact` or `off` are accepted instead) to stop clients from blowing past context and SSE payload budgets. Run `carea doctor --client-config <path>` to catch stale `full` settings automatically.
 
 ### Why is `rea` reported as `missing` on my machine even though an IDE plugin exists?
-Some editor extensions bundle plugin files without globally installing `rea` on `PATH` or without Node.js `^22.23.4 || ^24.22.1 || >=26.12.1` + compiled `dist/` runtime. Install the official CLI cleanly with `npm install -g rea-agents@6.10.1` or set `CAREA_REA_BIN`.
+Some editor extensions bundle plugin files without globally installing `rea` on `PATH` or without Node.js `^22.23.4 || ^24.22.1 || >=26.12.1` + compiled `dist/` runtime. Install the official CLI cleanly with `npm install -g rea-agents@7.2.0` or set `CAREA_REA_BIN`.
 
 ### Can I rely on a `ca` shortcut command on Windows/macOS/Linux?
 Do not assume `ca` is always installed. `craft-anything-cli` is the canonical upstream executable (`craft-anything-cli --version`, `craft-anything-cli mcp --clean-room`). In agent chat prompts, `/ca` invokes `carea`'s Craft Anything-first skill.

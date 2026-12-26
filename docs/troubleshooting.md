@@ -3,7 +3,7 @@
 ## 1. `carea doctor` reports `[REA] status=missing` or `unsupported`
 
 - Verify Node.js meets `compat/matrix.json` (`^22.23.4 || ^24.22.1 || >=26.12.1`): `node --version`. Note Deno `node_compat` shims or older Node `18/20` installs are not supported by REA `6.10.x`.
-- Install upstream CLI globally (`npm install -g rea-agents@6.10.1`) and test `rea doctor --json`.
+- Install upstream CLI globally (`npm install -g rea-agents@7.2.0`) and test `rea doctor --json`.
 - If `rea` is installed at a custom path, export `CAREA_REA_BIN=/path/to/rea` or pass `--rea-bin`.
 
 ## 2. REA MCP fails on startup after upgrading to `>= 6.10.0`

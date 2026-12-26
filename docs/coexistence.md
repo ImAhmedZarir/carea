@@ -21,7 +21,7 @@ Both upstream CLIs let you register MCP tool access **without** installing dupli
 
 ```bash
 # Install REA MCP registration only (omit REA's bundled skill)
-npx rea-agents@6.10.1 setup --client codex --skill=false --dry-run
+npx rea-agents@7.2.0 setup --client codex --skill=false --dry-run
 # Review plan, then re-run without --dry-run
 
 # Install Craft Anything MCP registration only (omit CA's bundled skill)
@@ -37,6 +37,6 @@ craft-anything-cli setup --client codex --clean-room --no-skill --dry-run
 
 Watch out for these three traps:
 
-1. **Marketplace Plugin MCP + CLI `setup` MCP Both Active:** Installing upstream REA or Craft Anything Marketplace plugins *and* also running `rea setup` / `craft-anything-cli setup` for the same client registers two copies of the same 264 / 300+ tool schemas under different server names. Disable one registration in your client config or run the upstream `uninstall` command on the redundant copy.
+1. **Marketplace Plugin MCP + CLI `setup` MCP Both Active:** Installing upstream REA or Craft Anything Marketplace plugins *and* also running `rea setup` / `craft-anything-cli setup` for the same client registers two copies of the same 288 / 300+ tool schemas under different server names. Disable one registration in your client config or run the upstream `uninstall` command on the redundant copy.
 2. **Both Full Catalogs Loaded Together:** Never expose REA's `full` catalog plus Craft Anything `--all-tools` at once. Configure REA with `REA_MCP_TOOL_CATALOG_PROFILE=hot-cold` (or scoped `REA_MCP_TOOL_FAMILIES`) plus `REA_MCP_INPUT_SCHEMA_PROFILE=compact` and `REA_MCP_OUTPUT_SCHEMA_PROFILE=off`, and start CA with `craft-anything-cli mcp --clean-room` (without `--all-tools`).
 3. **Two-Team Isolation Leakage (Topology B):** In Mode 2 Lane B (Builder session), configure the Builder client profile with **Craft Anything `--clean-room` ONLY** — remove or disable the `rea` MCP server from the Builder's config profile so Lane B cannot query analyst/decompiler tools by accident. Use `carea mcp-profile <preset>` to inspect minimal config snippets per lane.
