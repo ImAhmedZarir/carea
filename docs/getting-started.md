@@ -21,10 +21,10 @@ Official sources: <https://github.com/morluto/rea> · <https://rea.tools/> · <h
 
 ```bash
 # Option 1: Interactive agent setup (recommended by upstream)
-npx rea-agents@6.10.1 setup
+npx rea-agents@7.2.0 setup
 
 # Option 2: Global CLI installation (pinned to verified release)
-npm install --global rea-agents@6.10.1
+npm install --global rea-agents@7.2.0
 
 # Verify installation and provider readiness
 rea --version
@@ -54,7 +54,7 @@ craft-anything-cli capabilities
 
 ## 3. Lean MCP Profile Presets (Preventing Tool Bloat)
 
-Loading every tool from both servers exposes **580+ tools** at once (`303` engine tools / `320` total in Craft Anything `0.6.1`, `322` commands in `0.6.0`; plus `264` advertised tools in REA `6.10.1`), which degrades model tool selection and consumes excessive context tokens.
+Loading every tool from both servers exposes **600+ tools** at once (Craft Anything deep catalog; plus `288` MCP tools in REA `7.2.0`, verified 2026-12-26), which degrades model tool selection and consumes excessive context tokens.
 
 `carea` does **not** ship a hardcoded `mcp_config.json` with machine-specific paths. Instead, merge the preset snippets below into your MCP client configuration using your own local executables.
 
@@ -102,7 +102,7 @@ Starts with only five discovery/session tools (`binary_session`, `open_binary`, 
 
 #### Preset 2: Scoped Tool Families (`REA_MCP_TOOL_FAMILIES`)
 
-Compatible with both `6.8.x` and `6.10.x`. Valid family IDs in `6.10.1` are:
+Compatible with `6.8.x` through `7.2.x`. Valid family IDs (verified in `6.10.1`, unchanged in `7.2.0` doctor catalog) are:
 `direct`, `enhanced`, `native`, `artifact`, `managed`, `firmware`, `uefi`, `android`, `pcap`, `flutter`, `frida`, `apktool`, `jeb`, `adb`, `browser`, `electron`, `javascript-runtime`, `application`, `session`.
 
 *(Note: `uefi` was added in `6.10.0`; omit `uefi` if running `6.8.x`. Always include `session` whenever opening targets or managing Evidence bundles, and `application` when paging via `inspect_analysis_view`.)*
