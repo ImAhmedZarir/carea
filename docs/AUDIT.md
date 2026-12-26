@@ -14,7 +14,7 @@
    - Fixed v0.1 inaccuracies: replaced nonexistent `trace_spec` claim with `trace_application_feature` / `trace_javascript_semantics` and exact `specification` contract notes; corrected Craft Anything tool count (`309` -> `303` engine tools / `320` total in `0.6.1`, `322` CLI commands in `0.6.0`); removed ambiguous wildcard tool notations (`build_*`, `project_pin_*`, `inspect_uefi_*`); clarified `craft-anything-cli` vs optional `ca` shortcut.
    - Replaced static "Tested With" claims with `compat/matrix.json`, generated `docs/compatibility.md` (`scripts/render-compatibility.py`), and cross-platform scripts (`scripts/verify-upstream.sh`, `scripts/verify-upstream.ps1`).
 3. **Phase 2 — Three Non-Conflicting Entry Points & Multi-Client Manifests (`6e39f32`):**
-   - Extracted shared protocols into `skills/_shared/` (`clean-room-protocol.md`, `evidence-handoff.md`, `parity-verification.md`, `responsible-use.md`).
+   - Extracted shared protocols into `skills/_shared/` (`clean-room-protocol.md`, `evidence-handoff.md`, `parity-verification.md`).
    - Split entry points into `skills/rea/`, `skills/ca/`, and `skills/carea/` with non-overlapping triggers.
    - Updated `.claude-plugin/plugin.json` and added `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json` verified against `rea-agents-6.10.1` manifest formats.
    - Added `docs/coexistence.md` documenting trigger precedence and duplicate MCP schema avoidance.
@@ -64,3 +64,19 @@
 - **Tool-level clean room is not an OS sandbox or legal defense:** `craft-anything-cli --clean-room` does not constrain host agent shell/read tools (`docs/threat-model.md`).
 - **Alpha volatility:** `craft-anything-cli` is early alpha; tool counts and CLI flags may change across upstream releases (`compat/matrix.json` is tracked weekly by CI).
 - **Attribution integrity:** MIT (`LICENSE`) applies only to original `carea` materials (`Copyright (c) 2026 Ahmed Ishtiaque Zarir`); trademarks remain reserved in `BRAND.md` and `docs/brand/LICENSE-brand.txt`; upstream notices remain in `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+
+## Execution Verification — 2026-12-26 (carea 1.4.0)
+
+Run on Linux x86_64, Python 3.12.3, Node v24.22.1:
+
+- **carea CLI:** all 10 subcommands exercised; 24/24 unit tests pass; airlock fixtures
+  (clean PASS, adversarial FAIL) and 7 positive / 7 negative handoff fixtures behave as documented.
+- **REA 7.2.0 (new pin):** `npx -y rea-agents@7.2.0 --version` -> `7.2.0`; `rea doctor` catalog
+  reports **288 MCP tools / 231 CLI commands / 6 prompts**; `analyze-javascript-application` on
+  `examples/sample-target` exited 0 and produced a sealed evidence bundle consumed by
+  `carea spec-draft`. This closes the previous "local REA CLI execution UNVERIFIED" item.
+- **Craft Anything 0.7.0 (new pin):** `--version` -> `0.7.0`; `doctor` healthy, MCP self-test
+  passed (31 tools); `mcp --clean-room` handshake OK and `core_session_show` reports
+  `clean_room: true`.
+- **Still unverified:** native binary decompile (needs Ghidra/Hopper/IDA/Kuna), web UI study
+  (needs Chromium engine + browser toolset), Modes 5/6 end-to-end (documented, untested).
