@@ -183,7 +183,7 @@ def cmd_init(
         },
         "analyst_lane": {
             "engine": "none" if mode == "clean-room-ui" else "rea",
-            "rea_version": "none" if mode == "clean-room-ui" else "6.10.1",
+            "rea_version": "none" if mode == "clean-room-ui" else "7.2.0",
             "evidence_format": 2,
             "analyst_bundle_path": "analyst-evidence/bundle.json",
             "evidence_ids": [],
