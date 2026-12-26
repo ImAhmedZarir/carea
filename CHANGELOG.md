@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-26
+
+### Changed
+- **Upstream pins bumped after execution verification:** REA `6.10.1` -> `7.2.0` (288 MCP tools / 231 CLI commands; JS analysis end-to-end verified on Node 24.22.1) and Craft Anything `0.6.1` -> `0.7.0` (31 clean-room MCP tools; doctor healthy). Compat matrix, generated compatibility doc, skills, README, and site updated consistently; `rea-agents@latest` drift removed from skills.
+- **Canonical tool counts:** one dated source (`docs/upstream-facts.md` §5) replaces the inconsistent 230+/237+/264 (REA) and 303/320/322 (CA) figures in current-facing copy. Historical changelog entries unchanged.
+
+### Added
+- **`carea doctor` latest-version check:** best-effort upstream lookup (npm registry for REA, GitHub releases for Craft Anything), silent offline, warns when a newer upstream exists or the installed engine is older than the pin.
+- **`carea doctor` missing-engine guidance:** clear next steps for native decompile engines (Ghidra/Hopper/IDA/Kuna) and the Chromium browser engine for web UI study.
+- **Execution evidence** in `docs/AUDIT.md` closing the previous unverified REA CLI item; Modes 5/6 labeled documented/untested in README.
+
 ## [1.3.0] - 2026-11-27
 
 ### Added
