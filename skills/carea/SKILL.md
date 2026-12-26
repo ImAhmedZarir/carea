@@ -2,8 +2,8 @@
 name: carea
 description: >
   Autonomous master reverse engineering orchestrator (/carea <target>) executing
-  combined Stage 1 (/rea atomic 288-tool deep internal analysis) -> Stage 2 (/ca
-  1:1 pro-dev UI & runtime study ONLY, without building) -> Stage 3 (complete
+  combined Stage 1 (/rea atomic 288-tool deep internal analysis) -> Stage 2 (/api
+  API-layer extraction + /ca 1:1 pro-dev UI & runtime study ONLY, without building) -> Stage 3 (complete
   full-breakdown.md, architecture.md, and design-system.md). Strictly analysis-first;
   never invokes rebuild_start or writes replacement app code unless explicitly asked to
   rebuild (or when running opt-in Mode 1/2/4/5/6 builds and clean-room airlock CLI gates).
@@ -13,7 +13,7 @@ description: >
 
 > *"Break It Down. Build It Better."*
 
-`carea` is an **independent, unofficial Level-1 master orchestration layer** unifying **REA (`rea-agents`, 288 MCP tools (REA 7.2.0) across 19 families)** and **Craft Anything (`craft-anything-cli`, deep catalog across 17 toolsets)** across **both MCP servers and CLI**.
+`carea` is an **independent, unofficial Level-1 master orchestration layer** unifying **REA (`rea-agents`, 288 MCP tools (REA 7.2.0) across 19 families)**, **API Anything (`api-anything@0.12.0`, 12 MCP tools — website-to-API extraction)**, and **Craft Anything (`craft-anything-cli`, deep catalog across 17 toolsets)** across **all three MCP servers and CLI** — full stack: internal code (`/rea`) + API/data layer (`/api`) + observable UI (`/ca`).
 
 ---
 
@@ -38,7 +38,8 @@ Auto-classify `<target>` immediately from its path, URL, magic bytes, or extensi
    - **Native ELF / PE / Mach-O / Go / Rust / IL2CPP / Firmware / Blockchain / Captures:** `inspect_byte_entropy`, `open_binary`, `inspect_artifact`, `inspect_binary_hardening`, `inspect_go_binary`, `inspect_rust_binary`, `inspect_pe_imports`, `inspect_pe_load_config`, `inspect_pe_certificates`, `inspect_pe_resources`, `inspect_elf_notes`, `inspect_elf_unwind_ranges`, `inspect_native_initializers`, `inspect_il2cpp_metadata`, `inspect_python_pyc`, `inspect_erlang_beam`, `inspect_wasm_artifact`, `inspect_evm_interface`, `inspect_sqlite_database`, `inspect_model_artifact`, `inspect_kernel_module`, `inspect_kernel_build_config`, `inspect_recorded_crash`, `inspect_apple_ips`, `inspect_uefi_firmware`, `inspect_pcap_capture`, `decode_signal_recording`, `analyze_function`, `trace_native_values`, `batch_decompile`, `get_call_graph`, plus runtime `start_frida_session` / `start_gdb_session` / `start_rizin_debug_session` when static analysis hits dynamic behavior.
 3. Log gaps explicitly with `record_unknown` (`unk_...`), preserve exact `ev_...` Evidence IDs, export raw evidence if persisting (`export_evidence_bundle`), and close active sessions (`close_binary`, `close_frida_session`, `close_gdb_session`, `close_rizin_debug_session`).
 
-### Stage 2 — `/ca` Pro-Dev 1:1 Observable & UI Study (NO `rebuild_start`)
+### Stage 2 — `/api` API-Layer Extraction + `/ca` Pro-Dev 1:1 Observable & UI Study (NO `rebuild_start`)
+0. **API layer first (web targets):** Connect API Anything (`carea mcp-profile api`; `api-writes` when write operations are in scope). `find_context`/`resolve` the target URL; if no bundled/learned operation covers it, `learn_site` with 2-3 example argument sets. Extract the contract (`list_operations`, `ops --schema|--openapi`, `interface openapi`) and verify with a real `call_operation` + `verify --strict`; heal drift with `site_status` -> `heal`. Cite `[AA OP]` / `[AA CONTRACT]` evidence in Stage 3 (see [`../api/SKILL.md`](../api/SKILL.md)).
 1. Connect Craft Anything (`ca-clean-room` for observable surface study, or `ca-deep-full` `--deep --all-tools` when internal UI bundles/game archives/native views are needed under `deep_private: true`; check `core_session_show`).
 2. Extract **1:1 UI/Product Forensics** ([`../ca/references/ui-forensics-playbook.md`](../ca/references/ui-forensics-playbook.md)):
    - **Websites:** `web_site_open` -> `web_site_capture` across **375px, 768px, and 1440px** -> `web_page_states_capture` (hover, focus, active, loading, empty, error, dark/light themes) -> `web_site_close`.
@@ -56,8 +57,9 @@ Deliver complete, production-detail documentation grounded strictly in `[OBSERVE
 
 ## 1. Full MCP & CLI Integration (`carea mcp-profile`)
 
-Use both **Skills** (`/carea`, `/rea`, `/ca`) AND **MCP profiles** via `carea mcp-profile <preset>` (`--apply <config.json> --yes`):
-- **`carea-master`** — Combined dual-server profile: REA (`hot-cold` + raised ASAR/matching/capture limits) + Craft Anything (`--deep --all-tools` unlocking all deep catalog).
+Use all **Skills** (`/carea`, `/rea`, `/api`, `/ca`) AND **MCP profiles** via `carea mcp-profile <preset>` (`--apply <config.json> --yes`):
+- **`carea-master`** — Combined three-server full-stack profile: REA (`hot-cold` + raised ASAR/matching/capture limits) + Craft Anything (`--deep --all-tools` unlocking all deep catalog) + API Anything (`api-anything@0.12.0 mcp`, 12 API-extraction tools).
+- **`api`** / **`api-writes`** — API Anything MCP (read operations / `--allow-writes`).
 - **`rea-master`** / **`rea-all-families`** — Full REA power across all 19 tool families.
 - **`ca-deep-full`** / **`ca-deep-private`** / **`ca-clean-room`** — Full deep-catalog Deep CA vs lean Clean-Room CA.
 - **`two-team-lane-a`** / **`two-team-lane-b`** — Isolated Lane A vs Lane B sessions for Mode 2 Airlock builds.
