@@ -80,3 +80,19 @@ Run on Linux x86_64, Python 3.12.3, Node v24.22.1:
   `clean_room: true`.
 - **Still unverified:** native binary decompile (needs Ghidra/Hopper/IDA/Kuna), web UI study
   (needs Chromium engine + browser toolset), Modes 5/6 end-to-end (documented, untested).
+
+## Execution Verification — 2026-12-26 (carea 1.5.0, API Anything integration)
+
+- **API Anything 0.12.0 (new third engine, `goodnight000/api-anything`, MIT):**
+  `npx -y api-anything@0.12.0 --version` -> `0.12.0` on Node v24.22.1;
+  `--help` command surface enumerated (learn/call/resolve/capture/heal/verify/mcp/serve);
+  `sites` enumerated the bundled catalog; `call https://news.ycombinator.com`
+  resolved to candidate operations; `mcp` stdio handshake OK with **12 tools**
+  in `tools/list`; `mcp --print-config` prints client registration snippets.
+- **Honest gap:** live `call hacker-news frontPage` data fetch failed with a
+  TLS handshake error through this host's egress proxy — catalog/resolve/MCP
+  paths verified, live site data unverified on this host.
+- **Integration:** `/api` skill + playbook, `api`/`api-writes` MCP presets,
+  `carea-master` now three-server, `carea doctor` api_anything check +
+  latest-version lookup, compat matrix pin `0.12.0`, credits in NOTICE /
+  THIRD_PARTY_NOTICES / README / site.
