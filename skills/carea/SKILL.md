@@ -2,7 +2,7 @@
 name: carea
 description: >
   Autonomous master reverse engineering orchestrator (/carea <target>) executing
-  combined Stage 1 (/rea atomic 237-tool deep internal analysis) -> Stage 2 (/ca
+  combined Stage 1 (/rea atomic 288-tool deep internal analysis) -> Stage 2 (/ca
   1:1 pro-dev UI & runtime study ONLY, without building) -> Stage 3 (complete
   full-breakdown.md, architecture.md, and design-system.md). Strictly analysis-first;
   never invokes rebuild_start or writes replacement app code unless explicitly asked to
@@ -13,7 +13,7 @@ description: >
 
 > *"Break It Down. Build It Better."*
 
-`carea` is an **independent, unofficial Level-1 master orchestration layer** unifying **REA (`rea-agents`, 237+ tools across 19 families)** and **Craft Anything (`craft-anything-cli`, 322 tools across 17 toolsets)** across **both MCP servers and CLI**.
+`carea` is an **independent, unofficial Level-1 master orchestration layer** unifying **REA (`rea-agents`, 288 MCP tools (REA 7.2.0) across 19 families)** and **Craft Anything (`craft-anything-cli`, deep catalog across 17 toolsets)** across **both MCP servers and CLI**.
 
 ---
 
@@ -31,7 +31,7 @@ When invoked as `/carea <target>` (e.g. `/carea app.apk`, `/carea https://exampl
 Auto-classify `<target>` immediately from its path, URL, magic bytes, or extension ([`references/intent-router.md`](references/intent-router.md)) and execute **all 3 stages end-to-end without stalling**:
 
 ### Stage 1 — `/rea` Atomic & Nucleus-Level Internal Extraction
-1. **Activate REA Full Catalog:** Prefer `carea mcp-profile rea-master` (`hot-cold` + `compact`/`off` + `discover_tools` + raised ASAR/matching/decoder ceilings) or target-scoped `REA_MCP_TOOL_FAMILIES` (all 19 families supported). Use `npx -y rea-agents@latest` CLI fallback if MCP tools are absent.
+1. **Activate REA Full Catalog:** Prefer `carea mcp-profile rea-master` (`hot-cold` + `compact`/`off` + `discover_tools` + raised ASAR/matching/decoder ceilings) or target-scoped `REA_MCP_TOOL_FAMILIES` (all 19 families supported). Use `npx -y rea-agents@7.2.0` CLI fallback if MCP tools are absent.
 2. **Execute Multi-Layer Dissection (Layer 0 -> Layer 5 in [`../rea/SKILL.md`](../rea/SKILL.md)):**
    - **Web / SPA / Electron (`https://...`, `*.asar`, `.jsc`, JS):** `analyze_javascript_application` (`detail: "summary"`), `inspect_v8_code_cache`, `recover_javascript_sources`, `analyze_web_bundle`, `trace_web_module_imports`, `trace_application_feature`, `inspect_api_contract`, `inspect_web_network_capture` *(multi-origin `allowed_origins` for SPAs & `.saz` Fiddler traces)*, `inspect_electron_fuses`, `list_electron_targets`, `reconcile_javascript_runtime`.
    - **Android / Java / Flutter (`*.apk`, `*.aab`, `.jar`):** `inspect_android_package`, `inspect_apk_signature`, `decode_android_resources`, `search_android_classes`, `inspect_android_class`, `inspect_android_method`, `trace_android_references`, `inspect_android_jni_bindings`, `identify_flutter_build`, `inspect_dart_aot`, `open_jeb_project`/`decompile_jeb_item`, `project_android_application_graph`.
@@ -57,9 +57,9 @@ Deliver complete, production-detail documentation grounded strictly in `[OBSERVE
 ## 1. Full MCP & CLI Integration (`carea mcp-profile`)
 
 Use both **Skills** (`/carea`, `/rea`, `/ca`) AND **MCP profiles** via `carea mcp-profile <preset>` (`--apply <config.json> --yes`):
-- **`carea-master`** — Combined dual-server profile: REA (`hot-cold` + raised ASAR/matching/capture limits) + Craft Anything (`--deep --all-tools` unlocking all 322 tools).
+- **`carea-master`** — Combined dual-server profile: REA (`hot-cold` + raised ASAR/matching/capture limits) + Craft Anything (`--deep --all-tools` unlocking all deep catalog).
 - **`rea-master`** / **`rea-all-families`** — Full REA power across all 19 tool families.
-- **`ca-deep-full`** / **`ca-deep-private`** / **`ca-clean-room`** — Full 322-tool Deep CA vs lean Clean-Room CA.
+- **`ca-deep-full`** / **`ca-deep-private`** / **`ca-clean-room`** — Full deep-catalog Deep CA vs lean Clean-Room CA.
 - **`two-team-lane-a`** / **`two-team-lane-b`** — Isolated Lane A vs Lane B sessions for Mode 2 Airlock builds.
 
 ---
