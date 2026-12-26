@@ -1,194 +1,175 @@
 <!doctype html>
-<html lang="en" class="dark" suppressHydrationWarning>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <title>CLI Reference, Schema 1.1.0 &amp; Parity States | carea</title>
-  <meta name="description" content="Explore all 10 Python 3.10+ stdlib commands in carea CLI, inspect Schema 1.1.0 validation rules, and preview all five dual-axis parity states.">
-  <meta name="keywords" content="carea cli, carea init, carea doctor, airlock-lint, airlock-sign, validate-handoff, parity-report, carea-handoff schema 1.1.0">
+  <meta name="theme-color" content="#060607">
+  <title>CLI Gates & Schema 1.1.0 | carea</title>
+  <meta name="description" content="carea's zero-dependency Python CLI: ten deterministic subcommands for workspace init, doctor checks, airlock lint/sign, handoff validation, parity reports and MCP profiles.">
+  <meta name="keywords" content="carea cli, airlock-lint, validate-handoff, parity-report, mcp-profile, handoff schema 1.1.0, zero dependency python">
   <meta name="author" content="Ahmed Ishtiaque Zarir">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://imahmedzarir.github.io/carea/cli/">
   <link rel="icon" type="image/png" href="../assets/carea.png">
   <link rel="manifest" href="../site.webmanifest">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="CLI Reference &amp; Schema 1.1.0 — carea">
-  <meta property="og:description" content="Zero-dependency Python 3.10+ stdlib CLI replacing honor-system airlock workflows with executable checks.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CLI Gates & Schema 1.1.0 | carea">
+  <meta property="og:description" content="carea's zero-dependency Python CLI: ten deterministic subcommands for workspace init, doctor checks, airlock lint/sign, handoff validation, parity reports and MCP profiles.">
   <meta property="og:url" content="https://imahmedzarir.github.io/carea/cli/">
   <meta property="og:image" content="https://imahmedzarir.github.io/carea/assets/carea.png">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CLI Gates & Schema 1.1.0 | carea">
+  <meta name="twitter:description" content="carea's zero-dependency Python CLI: ten deterministic subcommands for workspace init, doctor checks, airlock lint/sign, handoff validation, parity reports and MCP profiles.">
+  <meta name="twitter:image" content="https://imahmedzarir.github.io/carea/assets/carea.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-  <script>(function(){try{var t=localStorage.getItem("theme")||"dark";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){document.documentElement.classList.add("dark");}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "carea CLI Reference and Schema 1.1.0 Specification",
+    "headline": "carea CLI Gates & Handoff Schema 1.1.0",
     "url": "https://imahmedzarir.github.io/carea/cli/",
-    "author": { "@type": "Person", "name": "Ahmed Ishtiaque Zarir" }
+    "author": { "@type": "Person", "name": "Ahmed Ishtiaque Zarir", "url": "https://github.com/ImAhmedZarir" }
   }
   </script>
 </head>
-<body data-root-prefix="../">
+<body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <header class="site-header glass">
+  <header class="site-header">
     <div class="container header-inner">
-      <div class="flex items-center gap-4 min-w-0">
-        <a class="brand-link" href="../">
-          <span class="brand-mark"><img src="../assets/carea.png" alt="carea emblem" width="18" height="18"></span>
-          <span>carea</span>
-          <span class="brand-sep">/</span>
-          <span class="brand-ver">cli</span>
-        </a>
-        <nav class="nav-links" aria-label="Primary">
-          <a class="nav-link" href="../">Overview</a>
-          <a class="nav-link" href="../modes/">Modes</a>
-          <a class="nav-link" href="./" aria-current="page">CLI &amp; Schema</a>
-          <a class="nav-link" href="../docs/">Docs</a>
-          <a class="nav-link" href="../portfolio/">Portfolio</a>
-        </nav>
-      </div>
+      <a class="brand" href="../" aria-label="carea home">
+        <img src="../assets/carea.png" alt="carea logo" width="24" height="24">
+        carea <span class="ver">v1.5.0</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../modes/">Modes</a>
+        <a href="../cli/" aria-current="page">CLI</a>
+        <a href="../docs/">Docs</a>
+        <a href="../portfolio/">Case study</a>
+      </nav>
       <div class="header-actions">
-        <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open command search (Ctrl+K)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span class="cmd-label">Search docs…</span>
-          <kbd class="kbd cmd-label">⌘K</kbd>
-        </button>
-        <a class="btn btn-ghost btn-icon" href="https://github.com/ImAhmedZarir/carea" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-        </a>
-        <button class="btn btn-ghost btn-icon" type="button" data-theme-toggle aria-label="Switch color theme">
-          <svg data-icon-sun width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg data-icon-moon width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" style="display:none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-        <button class="btn btn-ghost btn-icon mobile-menu-btn" type="button" data-mobile-menu-open aria-label="Open navigation menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
-        </button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/ImAhmedZarir/carea">GitHub ↗</a>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">☰</button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="hero-wrap">
-      <div class="hero-bg bg-grid" aria-hidden="true"></div>
-      <div class="hero-bg glow-primary" aria-hidden="true"></div>
-      <div class="container hero-content" style="padding-block:3rem;">
-        <div class="eyebrow">Python 3.10+ Stdlib Only</div>
-        <h1 class="page-h1 mt-2">CLI Gates &amp; Schema <code style="font-size:0.85em;">1.1.0</code></h1>
-        <p class="lead mt-3">
-          Ten deterministic subcommands enforcing workspace initialization, heuristic leak checks, human sign-off gates, and dual-axis parity merging with zero third-party pip dependencies.
-        </p>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow"><b>CLI</b> · Python 3.10+ · stdlib only</p>
+        <h1>CLI gates &amp; schema 1.1.0</h1>
+        <p class="lead">Ten deterministic subcommands enforcing workspace initialization, heuristic
+          leak checks, human sign-off gates and dual-axis parity merging — with
+          <strong>zero third-party pip dependencies</strong>. Select a command to inspect it.</p>
       </div>
     </section>
 
-    <section id="cli-workbench" class="section">
+    <section class="section" style="padding-top:64px">
       <div class="container">
-        <div class="grid-bento">
-          <div class="card hairline-top span-4 stack">
-            <div class="eyebrow">Subcommands (10)</div>
-            <div class="stack" role="tablist" aria-label="CLI commands">
-              <button class="tab-btn" style="width:100%; justify-content:space-between;" type="button" role="tab" data-cli-cmd="init" aria-selected="true"><code>init</code><span class="muted" style="font-size:0.75rem;">layout</span></button>
-              <button class="tab-btn" style="width:100%; justify-content:space-between;" type="button" role="tab" data-cli-cmd="doctor" aria-selected="false"><code>doctor</code><span class="muted" style="font-size:0.75rem;">matrix</span></button>
-              <button class="tab-btn" style="width:100%; justify-content:space-between;" type="button" role="tab" data-cli-cmd="validate-handoff" aria-selected="false"><code>validate-handoff</code><span class="muted" style="font-size:0.75rem;">schema</span></button>
-              <button class="tab-btn" style="width:100%; justify-content:space-between;" type="button" role="tab" data-cli-cmd="airlock-lint" aria-selected="false"><code>airlock-lint</code><span class="muted" style="font-size:0.75rem;">scanner</span></button>
-              <button class="tab-btn" style="width:100%; justify-content:space-between;" type="button" role="tab" data-cli-cmd="airlock-sign" aria-selected="false"><code>airlock-sign</code><span class="muted" style="font-size:0.75rem;">stamp</span></button>
-              <button class="tab-btn" style="width:100%; justify-content:space-between;" type="button" role="tab" data-cli-cmd="isolation-check" aria-selected="false"><code>isolation-check</code><span class="muted" style="font-size:0.75rem;">fence</span></button>
-              <button class="tab-btn" style="width:100%; justify-content:space-between;" type="button" role="tab" data-cli-cmd="spec-draft" aria-selected="false"><code>spec-draft</code><span class="muted" style="font-size:0.75rem;">skeleton</span></button>
-              <button class="tab-btn" style="width:100%; justify-content:space-between;" type="button" role="tab" data-cli-cmd="parity-report" aria-selected="false"><code>parity-report</code><span class="muted" style="font-size:0.75rem;">merge</span></button>
-              <button class="tab-btn" style="width:100%; justify-content:space-between;" type="button" role="tab" data-cli-cmd="return-feedback" aria-selected="false"><code>return-feedback</code><span class="muted" style="font-size:0.75rem;">vectors</span></button>
-              <button class="tab-btn" style="width:100%; justify-content:space-between;" type="button" role="tab" data-cli-cmd="mcp-profile" aria-selected="false"><code>mcp-profile</code><span class="muted" style="font-size:0.75rem;">profiles</span></button>
-            </div>
-          </div>
-
-          <div id="cli-inspector-output" class="card hairline-top span-8"></div>
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>01</b> · Subcommands</p>
+          <h2>Ten commands, no dependencies.</h2>
         </div>
+        <div class="cmd-grid" id="cmd-grid"></div>
+        <div class="card cmd-detail" id="cmd-detail" aria-live="polite"></div>
       </div>
     </section>
 
-    <section class="section-tight" style="border-top:1px solid var(--border);">
+    <section class="section">
       <div class="container">
-        <div class="grid-bento">
-          <!-- 5-State Parity UI Inspector -->
-          <div id="parity-state-inspector" class="card hairline-top span-7 stack">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="eyebrow">Five-State Data Contract</div>
-                <h2 class="h3 mt-2">Dual-Axis Parity State Inspector</h2>
-              </div>
-              <span id="parity-state-badge" class="tag tag--warning">partial</span>
+        <div class="split">
+          <div class="reveal">
+            <p class="eyebrow"><b>02</b> · Handoff schema</p>
+            <h2 style="font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:600;letter-spacing:-.03em;line-height:1.15">Five-state data contract, enforced.</h2>
+            <p class="muted" style="margin-top:16px">Every analyst → builder handoff is validated
+              against <code>schemas/carea-handoff.schema.json</code> (1.1.0, backward-compatible
+              with 1.0.0). Invalid states cannot be signed, and unsigned handoffs cannot pass the
+              airlock.</p>
+            <div class="state-row" style="margin-top:24px">
+              <span class="tag">partial</span><span class="tag tag--ok">passed</span>
+              <span class="tag">skeleton</span><span class="tag">empty</span>
+              <span class="tag tag--warn">sign error</span>
             </div>
-            <div class="tabs" role="tablist" aria-label="Parity view states">
-              <button class="tab-btn" type="button" role="tab" data-ui-state="partial" aria-selected="true">Partial</button>
-              <button class="tab-btn" type="button" role="tab" data-ui-state="success" aria-selected="false">Passed</button>
-              <button class="tab-btn" type="button" role="tab" data-ui-state="loading" aria-selected="false">Skeleton</button>
-              <button class="tab-btn" type="button" role="tab" data-ui-state="empty" aria-selected="false">Empty</button>
-              <button class="tab-btn" type="button" role="tab" data-ui-state="error" aria-selected="false">Sign Error</button>
-            </div>
-            <div id="parity-state-render" class="surface-sub" style="padding:1rem; min-height:7.5rem;"></div>
           </div>
+          <div class="code-box reveal">
+            <div class="code-head"><span>validation invariants</span></div>
+            <pre class="code-pre"><code>schema_version: "1.0.0" | "1.1.0"
 
-          <!-- Schema 1.1.0 Invariants -->
-          <div class="card hairline-top span-5 stack">
-            <div class="eyebrow">Handoff Schema 1.1.0</div>
-            <h2 class="h3">Enforced Validation Invariants</h2>
-            <div class="code-box">
-              <div class="code-head"><span>schemas/carea-handoff.schema.json</span></div>
-              <pre class="code-pre"><code>schema_version: "1.0.0" | "1.1.0"
-if deep_private == true:
+<span class="k">if</span> deep_private == true:
   mode ∉ {"clean-room-ui", "two-team-process"}
   airlock.status != "passed"
   builder_lane.clean_room_verified == false
-if airlock.status == "passed":
+
+<span class="k">if</span> airlock.status == "passed":
   no_source_code &amp;&amp; no_proprietary_assets
   separate_builder_context == true</code></pre>
-            </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>03</b> · Parity</p>
+          <h2>Dual-axis parity, honestly reported.</h2>
+          <p><code>carea parity-report</code> merges the internal axis (REA evidence) and the
+            observable axis (Craft Anything UI checks) into one verdict. A gap on either axis
+            keeps the overall result at <code>partial</code> — never silently upgraded.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal"><h3>Internal axis</h3>
+            <p>REA evidence coverage: <code>ev_…</code> bundles, unknowns tracked to closure or
+              explicitly preserved.</p></article>
+          <article class="card reveal"><h3>Observable axis</h3>
+            <p>Craft Anything view/state captures and pixel-diff results against the rebuild.</p></article>
+          <article class="card reveal"><h3>API axis</h3>
+            <p><code>[AA OP]</code> operation contracts verified with real calls via
+              <code>/aapi</code>.</p></article>
+        </div>
+        <p class="more-link reveal">See it run end-to-end: <a href="../portfolio/">case study →</a></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div><strong>carea</strong> · Author: Ahmed Ishtiaque Zarir · Python 3.10+ Stdlib CLI</div>
-      <div class="flex flex-wrap gap-4"><a href="../">Overview</a><a href="../modes/">Modes</a><a href="../docs/">Docs</a><a href="../portfolio/">Portfolio</a></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../">
+            <img src="../assets/carea.png" alt="carea logo" width="24" height="24"> carea
+          </a>
+          <p>Craft And Reverse Engineer Everything. An independent, unofficial
+            orchestration layer by <a href="https://github.com/ImAhmedZarir">Ahmed Ishtiaque Zarir</a>.</p>
+        </div>
+        <div><h4>Site</h4><ul>
+          <li><a href="../modes/">Modes 1–6</a></li>
+          <li><a href="../cli/">CLI &amp; schema</a></li>
+          <li><a href="../docs/">Docs</a></li>
+          <li><a href="../portfolio/">Case study</a></li>
+        </ul></div>
+        <div><h4>Engines</h4><ul>
+          <li><a href="https://github.com/morluto/rea">REA — morluto</a></li>
+          <li><a href="https://github.com/goodnight000/api-anything">API Anything — goodnight000</a></li>
+          <li><a href="https://github.com/storytold/craft-anything">Craft Anything — storytold</a></li>
+        </ul></div>
+        <div><h4>Project</h4><ul>
+          <li><a href="https://github.com/ImAhmedZarir/carea">GitHub repo</a></li>
+          <li><a href="https://ahmedzarir.dev">ahmedzarir.dev</a></li>
+          <li><a href="https://github.com/ImAhmedZarir/carea/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/ImAhmedZarir/carea/blob/main/LICENSE">MIT License</a></li>
+        </ul></div>
+      </div>
+      <div class="footer-note">
+        <span>© 2026 Ahmed Ishtiaque Zarir · carea 1.5.0 · MIT</span>
+        <span>Not affiliated with or endorsed by the upstream maintainers.</span>
+      </div>
     </div>
   </footer>
-
-  <div id="cmd-dialog-backdrop" class="overlay-backdrop" data-open="false" aria-hidden="true">
-    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="flex items-center gap-2" style="padding:0.75rem 1rem; border-bottom:1px solid var(--border);">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="muted" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="cmd-search-input" class="input" type="search" style="border:none; background:transparent; padding:0; min-height:2rem;" placeholder="Jump to routes, modes, CLI commands, or actions…">
-        <kbd class="kbd">ESC</kbd>
-      </div>
-      <div id="cmd-results-list" class="cmd-list" role="listbox" aria-label="Command results"></div>
-    </div>
-  </div>
-
-  <div id="mobile-sheet-backdrop" class="mobile-sheet-backdrop" data-open="false" aria-hidden="true">
-    <div class="mobile-sheet pb-safe" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-      <div class="flex items-center justify-between" style="padding-bottom:0.75rem; border-bottom:1px solid var(--border);">
-        <span style="font-weight:600;">carea navigation</span>
-        <button id="mobile-sheet-close" class="btn btn-ghost btn-icon" type="button" aria-label="Close navigation menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <nav class="stack mt-4" aria-label="Mobile links">
-        <a class="btn btn-ghost" style="justify-content:flex-start; width:100%; color:var(--foreground);" href="../">Overview</a>
-        <a class="btn btn-ghost" style="justify-content:flex-start; width:100%; color:var(--foreground);" href="../modes/">Modes 1–6</a>
-        <a class="btn btn-secondary" style="justify-content:flex-start; width:100%;" href="./">CLI &amp; Schema</a>
-        <a class="btn btn-ghost" style="justify-content:flex-start; width:100%; color:var(--foreground);" href="../docs/">Docs &amp; Coexistence</a>
-        <a class="btn btn-ghost" style="justify-content:flex-start; width:100%; color:var(--foreground);" href="../portfolio/">Portfolio &amp; Case Study</a>
-      </nav>
-    </div>
-  </div>
-
-  <script src="../app.js"></script>
+  <script src="../app.js" defer></script>
 </body>
 </html>
