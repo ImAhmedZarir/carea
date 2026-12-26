@@ -5,7 +5,7 @@ description: >
   native binaries, JS/Electron/V8 bundles, .NET/Java/Android/Flutter/Apple packages,
   UEFI/firmware, PCAP/signals, SQLite/WASM/EVM, and live runtimes at atomic
   instruction, data-flow, and memory level — without unverified heuristics or demo
-  shortcuts. Full 230+ tool catalog coverage across all 19 tool families. Triggered
+  shortcuts. Full 288 tool catalog coverage across all 19 tool families. Triggered
   by /rea or when carea Stage 1 internal reverse engineering is needed.
 argument-hint: "<target> [goal/options]"
 metadata:
@@ -25,7 +25,7 @@ Execute exhaustive, evidence-backed static and runtime reverse engineering acros
    - Or explicit full-family profile (`carea mcp-profile rea-all-families`) loading `direct,enhanced,native,artifact,managed,firmware,uefi,android,pcap,flutter,frida,apktool,jeb,adb,browser,electron,javascript-runtime,application,session`.
 2. **Dynamic Tool Discovery (`>=6.10.0`):** Call `binary_session` (`{}` for availability summary; `{"detail": "complete"}` for diagnostics/paths) and `discover_tools` to unlock any needed family cleanly inside your session.
 3. **Zero-MCP CLI Fallback (if MCP server is disconnected):**
-   - `rea <command> <target> --json` or `npx -y rea-agents@latest analyze-javascript-application /abs/path/to/app --json`
+   - `rea <command> <target> --json` or `npx -y rea-agents@7.2.0 analyze-javascript-application /abs/path/to/app --json`
    - Inspection flags: `--detail summary --evidence_output /abs/path/bundle.json`
    - Complete runtime config & engine health: `rea doctor --json`
 
