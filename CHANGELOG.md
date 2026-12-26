@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-26
+
+### Added
+- **Third upstream engine — API Anything (`goodnight000/api-anything`, MIT, `api-anything@0.12.0`):** carea is now full-stack — REA (internal code) + API Anything (API/data layer) + Craft Anything (observable UI). Execution-verified 2026-12-26: CLI `0.12.0`, MCP handshake with 12 tools, bundled site catalog and URL resolve; live data fetch unverified on the verification host (egress-proxy TLS), recorded honestly in `docs/AUDIT.md`.
+- **`/api` skill** (`skills/api/`) with API-extraction playbook: resolve -> learn -> contract (schema/OpenAPI) -> verify -> heal, `[AA OP]` evidence handoff into Stage 3 breakdowns. `/carea` Stage 2 now runs `/api` API extraction alongside `/ca` UI study.
+- **MCP presets `api` / `api-writes`**; `carea-master` is now a three-server profile. `carea doctor` checks the `api_anything` engine with latest-version lookup. Compat matrix pin `0.12.0` with dated evidence; credits for goodnight000 in `NOTICE`, `THIRD_PARTY_NOTICES.md`, README, and site.
+
 ## [1.4.0] - 2026-12-26
 
 ### Changed
