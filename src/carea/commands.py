@@ -650,6 +650,7 @@ def build_mcp_profile(preset: str, *, server_name: str | None = None) -> dict[st
     profs = matrix["mcp_profiles"]
     rea_profiles = profs["rea"]
     ca_profiles = profs["craft_anything"]
+    api_profiles = profs["api_anything"]
     rea_rec = matrix["engines"]["rea"]["recommended"]
 
     mapping: dict[str, dict[str, Any]] = {
@@ -665,9 +666,12 @@ def build_mcp_profile(preset: str, *, server_name: str | None = None) -> dict[st
         "ca-restricted-web": {"craft-anything": ca_profiles["clean_room_restricted_web"]},
         "ca-deep-private": {"craft-anything": ca_profiles["private_deep_rebuild"]},
         "ca-deep-full": {"craft-anything": ca_profiles["deep_full"]},
+        "api": {"api-anything": api_profiles["default"]},
+        "api-writes": {"api-anything": api_profiles["allow_writes"]},
         "carea-master": {
             "rea": {"command": "npx", "args": ["-y", f"rea-agents@{rea_rec}", "mcp"], "env": rea_profiles["master"]["env"]},
             "craft-anything": ca_profiles["deep_full"],
+            "api-anything": api_profiles["default"],
         },
         "two-team-lane-a": {"rea": {"command": "npx", "args": ["-y", f"rea-agents@{rea_rec}", "mcp"], "env": rea_profiles["hot_cold"]["env"]}},
         "two-team-lane-b": {"craft-anything": ca_profiles["clean_room_default"]},
