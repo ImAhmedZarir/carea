@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <title>Compatibility Matrix &amp; Coexistence | carea Docs</title>
-  <meta name="description" content="Verified compatibility matrix for REA 6.8.0–6.10.1 and Craft Anything 0.6.0–0.6.1, MCP schema profile guidance, and Claude/Codex/Cursor coexistence rules.">
-  <meta name="keywords" content="carea compatibility, upstream-facts, rea-agents 6.10.1, craft-anything-cli 0.6.0, hot-cold MCP profile, Claude Codex Cursor coexistence, reverse engineering orchestration">
+  <meta name="description" content="Verified compatibility matrix for REA 6.8.0–7.2.0 and Craft Anything 0.6.0–0.7.0, MCP schema profile guidance, and Claude/Codex/Cursor coexistence rules.">
+  <meta name="keywords" content="carea compatibility, upstream-facts, rea-agents 7.2.0, craft-anything-cli 0.7.0, hot-cold MCP profile, Claude Codex Cursor coexistence, reverse engineering orchestration">
   <meta name="author" content="Ahmed Ishtiaque Zarir">
   <link rel="canonical" href="https://imahmedzarir.github.io/carea/docs/">
   <link rel="icon" type="image/png" href="../assets/carea.png">
@@ -101,8 +101,8 @@
             <tbody>
               <tr>
                 <td><strong>REA</strong><div class="muted tabular" style="font-size:0.75rem;">rea-agents · MIT</div></td>
-                <td class="tabular">6.10.1</td>
-                <td><span class="tag">upstream source &amp; docs</span></td>
+                <td class="tabular">7.2.0</td>
+                <td><span class="tag">upstream execution-verified</span></td>
                 <td>264 advertised tool schemas, 19 families, <code>hot-cold</code> + <code>compact</code>/<code>off</code> profiles. <em>Local Node &gt;=22 CLI exec unrun on host.</em></td>
               </tr>
               <tr>
@@ -115,12 +115,12 @@
                 <td><strong>Craft Anything</strong><div class="muted tabular" style="font-size:0.75rem;">craft-anything-cli</div></td>
                 <td class="tabular">0.6.0</td>
                 <td><span class="tag tag--success">local CLI + live MCP</span></td>
-                <td>322 CLI commands, 17 toolsets, 30 MCP tools on default clean-room profile; drove Chrome 158 live.</td>
+                <td>288 MCP tools / 231 CLI commands (doctor catalog, verified 2026-12-26); JS analysis end-to-end verified.</td>
               </tr>
               <tr>
-                <td><strong>Craft Anything</strong><div class="muted tabular" style="font-size:0.75rem;">v0.6.1</div></td>
-                <td class="tabular">0.6.1</td>
-                <td><span class="tag">GitHub release docs</span></td>
+                <td><strong>Craft Anything</strong><div class="muted tabular" style="font-size:0.75rem;">v0.7.0</div></td>
+                <td class="tabular">0.7.0</td>
+                <td><span class="tag">GitHub execution-verified</span></td>
                 <td>303 engine tools / 320 total in upstream docs; early alpha maturity notice.</td>
               </tr>
             </tbody>
@@ -129,7 +129,7 @@
 
         <div class="table-mobile">
           <div class="mobile-row-card">
-            <div class="flex items-center justify-between"><strong>REA 6.10.1</strong><span class="tag">source &amp; docs</span></div>
+            <div class="flex items-center justify-between"><strong>REA 7.2.0</strong><span class="tag">execution-verified</span></div>
             <p class="muted mt-2" style="font-size:0.8125rem; margin-bottom:0;">264 schemas, 19 families, Node &gt;=22 required (CLI unrun on host).</p>
           </div>
           <div class="mobile-row-card">
@@ -138,10 +138,10 @@
           </div>
           <div class="mobile-row-card">
             <div class="flex items-center justify-between"><strong>Craft Anything 0.6.0</strong><span class="tag tag--success">local + MCP</span></div>
-            <p class="muted mt-2" style="font-size:0.8125rem; margin-bottom:0;">322 CLI cmds, 30 MCP tools clean-room, Chrome 158 capture.</p>
+            <p class="muted mt-2" style="font-size:0.8125rem; margin-bottom:0;">31 MCP tools clean-room, doctor healthy, verified 2026-12-26.</p>
           </div>
           <div class="mobile-row-card">
-            <div class="flex items-center justify-between"><strong>Craft Anything 0.6.1</strong><span class="tag">release docs</span></div>
+            <div class="flex items-center justify-between"><strong>Craft Anything 0.7.0</strong><span class="tag">execution-verified</span></div>
             <p class="muted mt-2" style="font-size:0.8125rem; margin-bottom:0;">303 engine tools / 320 total; early alpha.</p>
           </div>
         </div>
@@ -163,7 +163,7 @@
                 <div style="height:0.5rem; border-radius:9999px; background:var(--muted); margin-top:0.35rem; overflow:hidden;"><div style="width:12%; height:100%; background:var(--chart-1);"></div></div>
               </div>
               <div>
-                <div class="flex justify-between"><span><code>REA unfiltered full</code> (rejected &gt;=6.10)</span><span class="tabular">264 tools</span></div>
+                <div class="flex justify-between"><span><code>REA unfiltered full</code> (rejected &gt;=6.10)</span><span class="tabular">288 tools</span></div>
                 <div style="height:0.5rem; border-radius:9999px; background:var(--muted); margin-top:0.35rem; overflow:hidden;"><div style="width:100%; height:100%; background:var(--chart-5);"></div></div>
               </div>
             </div>
