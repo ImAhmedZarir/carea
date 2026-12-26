@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **Webpage redesigned from scratch:** new premium dark design system (`site/styles.css`), rebuilt homepage (hero, three-engine showcase, pipeline, slash commands, quickstart, modes, compatibility, honest status, credits), reveal-on-scroll/copy/mobile-nav behaviours. Subpages (modes/cli/docs/portfolio) restyled through the same design system. Previous design archived under `archive/` for restore/comparison.
+
 ## [1.5.0] - 2026-12-26
 
 ### Added
