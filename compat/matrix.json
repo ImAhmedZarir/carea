@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "carea_version": "1.4.0",
+  "carea_version": "1.5.0",
   "handoff_schema_version": "1.1.0",
   "handoff_schema_supported": [
     "1.0.0",
@@ -144,6 +144,44 @@
           ]
         }
       ]
+    },
+    "api_anything": {
+      "display_name": "API Anything",
+      "package": "api-anything",
+      "binary": "api-anything",
+      "repository": "https://github.com/goodnight000/api-anything",
+      "license": "MIT",
+      "maturity": "active-release",
+      "runtime_requirement": {
+        "node": ">=22.13",
+        "description": "Node.js 22.13+ plus npm (npx -y api-anything@0.12.0)"
+      },
+      "recommended": "0.12.0",
+      "minimum_compatible": "0.12.0",
+      "ranges": [
+        {
+          "min": "0.12.0",
+          "max_exclusive": "0.13.0",
+          "status": "supported",
+          "summary": "Recommended baseline, execution-verified 2026-12-26: CLI 0.12.0, MCP server lists 12 tools (list_sites, find_sites, find_context, list_operations, call_operation, call_batch, run_program, get_result, get_job, site_status, login, learn_site), bundled site catalog enumerated locally."
+        }
+      ],
+      "observed": [
+        {
+          "version": "0.12.0",
+          "channel": "local-cli-and-live-mcp",
+          "verified": [
+            "`npx -y api-anything@0.12.0 --version` -> `0.12.0` on Node v24.22.1 (2026-12-26)",
+            "`api-anything --help` lists learn/call/resolve/capture/heal/verify/mcp/serve command surface",
+            "`api-anything sites` enumerated the bundled site catalog (hacker-news, youtube, arxiv, ...) with per-site operation counts",
+            "`api-anything mcp` stdio handshake OK; serverInfo api-anything 0.12.0; tools/list -> 12 tools",
+            "`api-anything mcp --print-config` prints client MCP registration snippets"
+          ],
+          "unverified_on_host": [
+            "Live `call hacker-news frontPage` data fetch: TLS handshake failed through the verification host's egress proxy (tier-1 error with retry guidance); catalog/resolve/MCP paths verified, live site data unverified on this host"
+          ]
+        }
+      ]
     }
   },
   "mcp_profiles": {
@@ -243,6 +281,25 @@
           "mcp",
           "--deep",
           "--all-tools"
+        ]
+      }
+    },
+    "api_anything": {
+      "default": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "api-anything@0.12.0",
+          "mcp"
+        ]
+      },
+      "allow_writes": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "api-anything@0.12.0",
+          "mcp",
+          "--allow-writes"
         ]
       }
     }
