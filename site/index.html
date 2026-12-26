@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#05070d">
+  <meta name="theme-color" content="#060607">
   <title>carea — Craft And Reverse Engineer Everything | Break It Down. Build It Better.</title>
   <meta name="description" content="carea is a Level-1 orchestration layer for full-stack reverse engineering: REA for internal code, API Anything for the API layer, Craft Anything for observable UI — driven by /carea, /rea, /aapi and /ca agent skills plus a zero-dependency airlock CLI.">
   <meta name="keywords" content="carea, Craft And Reverse Engineer Everything, Ahmed Ishtiaque Zarir, reverse engineering, REA, morluto rea, API Anything, goodnight000, Craft Anything, storytold, clean room, airlock-lint, MCP, agent skills, slash commands">
@@ -13,17 +13,17 @@
   <link rel="icon" type="image/png" href="assets/carea.png">
   <link rel="manifest" href="site.webmanifest">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="carea — Craft And Reverse Engineer Everything">
-  <meta property="og:description" content="Break It Down. Build It Better. Full-stack reverse engineering orchestration over REA, API Anything and Craft Anything.">
+  <meta property="og:title" content="carea — Craft And Reverse Engineer Everything | Break It Down. Build It Better.">
+  <meta property="og:description" content="carea is a Level-1 orchestration layer for full-stack reverse engineering: REA for internal code, API Anything for the API layer, Craft Anything for observable UI — driven by /carea, /rea, /aapi and /ca agent skills plus a zero-dependency airlock CLI.">
   <meta property="og:url" content="https://imahmedzarir.github.io/carea/">
   <meta property="og:image" content="https://imahmedzarir.github.io/carea/assets/carea.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="carea — Craft And Reverse Engineer Everything">
-  <meta name="twitter:description" content="Internal code + API layer + observable UI. One orchestrator, three engines, four slash commands.">
+  <meta name="twitter:title" content="carea — Craft And Reverse Engineer Everything | Break It Down. Build It Better.">
+  <meta name="twitter:description" content="carea is a Level-1 orchestration layer for full-stack reverse engineering: REA for internal code, API Anything for the API layer, Craft Anything for observable UI — driven by /carea, /rea, /aapi and /ca agent skills plus a zero-dependency airlock CLI.">
   <meta name="twitter:image" content="https://imahmedzarir.github.io/carea/assets/carea.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -37,79 +37,122 @@
     "url": "https://imahmedzarir.github.io/carea/",
     "codeRepository": "https://github.com/ImAhmedZarir/carea",
     "license": "https://opensource.org/license/mit",
-    "author": {
-      "@type": "Person",
-      "name": "Ahmed Ishtiaque Zarir",
-      "url": "https://github.com/ImAhmedZarir"
-    },
+    "author": { "@type": "Person", "name": "Ahmed Ishtiaque Zarir", "url": "https://github.com/ImAhmedZarir" },
     "description": "Level-1 orchestration layer coordinating REA (internal analysis), API Anything (API-layer extraction) and Craft Anything (observable UI study) behind /carea, /rea, /aapi and /ca agent skills, with a zero-dependency Python airlock CLI."
   }
   </script>
 </head>
 <body>
-  <div class="aurora" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="./" aria-label="carea home">
-        <span class="brand-mark"><img src="assets/carea.png" alt="carea logo" width="26" height="26"></span>
-        carea <span class="brand-ver">v1.5.0</span>
+      <a class="brand" href="./" aria-label="carea home">
+        <img src="assets/carea.png" alt="carea logo" width="24" height="24">
+        carea <span class="ver">v1.5.0</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link" href="#engines">Engines</a>
-        <a class="nav-link" href="#commands">Commands</a>
-        <a class="nav-link" href="modes/">Modes</a>
-        <a class="nav-link" href="cli/">CLI</a>
-        <a class="nav-link" href="docs/">Docs</a>
-        <a class="nav-link" href="portfolio/">Case study</a>
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <a href="./" aria-current="page">Overview</a>
+        <a href="modes/">Modes</a>
+        <a href="cli/">CLI</a>
+        <a href="docs/">Docs</a>
+        <a href="portfolio/">Case study</a>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-secondary" href="https://github.com/ImAhmedZarir/carea">GitHub ↗</a>
-        <button class="btn btn-ghost btn-icon mobile-menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/ImAhmedZarir/carea">GitHub ↗</a>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">☰</button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- ================= HERO ================= -->
     <section class="hero">
       <div class="container">
-        <p class="hero-badge"><span class="status-dot status-dot--success"></span> carea 1.5.0 · three engines · full stack</p>
-        <h1>Break It Down.<br><span class="grad">Build It Better.</span></h1>
-        <p class="lead"><strong>carea</strong> — Craft And Reverse Engineer Everything — is an independent
-          Level-1 orchestration layer that coordinates three external engines across the whole stack:
-          <strong>internal code</strong>, the <strong>API layer</strong>, and the <strong>observable UI</strong>.
-          One pipeline, evidence at every step, verified rebuilds at the end.</p>
+        <p class="hero-badge"><span class="dot"></span> carea 1.5.0 · three engines · full stack</p>
+        <h1>Break it down.<br><span class="dim">Build it better.</span></h1>
+        <p class="lead"><strong>carea</strong> — Craft And Reverse Engineer Everything — is an
+          independent Level-1 orchestration layer that coordinates three external engines across
+          the whole stack: <strong>internal code</strong>, the <strong>API layer</strong>, and the
+          <strong>observable UI</strong>. One pipeline, evidence at every step, verified rebuilds
+          at the end.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#quickstart">Get started →</a>
-          <a class="btn btn-secondary" href="https://github.com/ImAhmedZarir/carea">★ Star on GitHub</a>
+          <a class="btn btn-primary" href="#quickstart">Get started</a>
+          <a class="btn btn-secondary" href="https://github.com/ImAhmedZarir/carea">Star on GitHub</a>
         </div>
-        <div class="install-bar">
+        <div class="install">
           <span class="prompt">$</span>
           <code>pip install --no-deps . &amp;&amp; carea doctor</code>
-          <button class="copy-btn" type="button" data-copy-text="pip install --no-deps . && carea doctor">copy</button>
+          <button class="copy-btn" type="button" data-copy="pip install --no-deps . && carea doctor">copy</button>
         </div>
-        <div class="hero-stats">
-          <div class="stat"><b>3</b><span>upstream engines</span></div>
-          <div class="stat"><b>288</b><span>REA MCP tools</span></div>
-          <div class="stat"><b>4</b><span>slash commands</span></div>
-          <div class="stat"><b>0</b><span>pip dependencies</span></div>
-          <div class="stat"><b>6</b><span>workflow modes</span></div>
+
+        <div class="panel-wrap reveal">
+          <div class="panel">
+            <div class="panel-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>/carea https://example.com — full-stack pipeline</span>
+            </div>
+            <div class="panel-body">
+              <div class="panel-side">
+                <h3>Pipeline</h3>
+                <div class="pipe-step active">
+                  <span class="n">1</span>
+                  <div><b>Internal analysis</b><span class="cmd">/rea</span>
+                  <span>Code &amp; runtime, evidence IDs</span></div>
+                </div>
+                <div class="pipe-step">
+                  <span class="n">2</span>
+                  <div><b>API &amp; UI study</b><span class="cmd">/aapi + /ca</span>
+                  <span>Contracts and observable UI</span></div>
+                </div>
+                <div class="pipe-step">
+                  <span class="n">3</span>
+                  <div><b>Airlock handoff</b><span class="cmd">carea airlock-lint</span>
+                  <span>Versioned, linted, signed</span></div>
+                </div>
+                <div class="pipe-step">
+                  <span class="n">4</span>
+                  <div><b>Verified breakdown</b><span class="cmd">parity-report</span>
+                  <span>Dual-axis parity verdict</span></div>
+                </div>
+              </div>
+              <div class="panel-main">
+<pre><span class="p">$</span> carea doctor
+<span class="s">✓</span> rea-agents <span class="a">7.2.0</span>        <span class="c"># 288 MCP tools · pinned</span>
+<span class="s">✓</span> api-anything <span class="a">0.12.0</span>      <span class="c"># 12 MCP tools · pinned</span>
+<span class="s">✓</span> craft-anything-cli <span class="a">0.7.0</span> <span class="c"># 31 clean-room tools</span>
+
+<span class="p">$</span> carea mcp-profile carea-master
+<span class="c"># three engines, one full-power MCP profile</span>
+
+<span class="p">agent&gt;</span> <span class="k">/carea</span> <span class="s">https://example.com</span>
+<span class="c">stage 1 · /rea   → ev_… evidence bundle</span>
+<span class="c">stage 2 · /aapi  → [AA OP] api contract</span>
+<span class="c">stage 2 · /ca    → design-system.md</span>
+<span class="c">stage 3 · breakdown → architecture.md ✓</span></pre>
+              </div>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>3</b><span>upstream engines</span></div>
+            <div class="stat"><b>288</b><span>REA MCP tools</span></div>
+            <div class="stat"><b>4</b><span>slash commands</span></div>
+            <div class="stat"><b>0</b><span>pip dependencies</span></div>
+            <div class="stat"><b>6</b><span>workflow modes</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= ENGINES ================= -->
     <section class="section" id="engines">
       <div class="container">
-        <p class="eyebrow reveal">The three engines</p>
-        <h2 class="reveal">Every layer of the target, covered.</h2>
-        <p class="sub reveal">carea ships no vendored engine code. It orchestrates three best-in-class
-          open-source tools you install externally — and keeps their versions pinned, checked and credited.</p>
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>01</b> · The three engines</p>
+          <h2>Every layer of the target, covered.</h2>
+          <p>carea ships no vendored engine code. It orchestrates three best-in-class open-source
+            tools you install externally — and keeps their versions pinned, checked and credited.</p>
+        </div>
         <div class="engines">
           <article class="engine engine--rea reveal">
-            <span class="glyph">/rea · internal</span>
+            <div class="top"><span class="glyph"><b>/rea</b> · internal</span><span class="tag">MIT</span></div>
             <h3>REA</h3>
             <p class="role">Inside the binary</p>
             <p>Static and runtime investigation of binaries, APKs, firmware and JS bundles — with
@@ -120,13 +163,12 @@
               <li>AgentEnv export for rebuilds</li>
             </ul>
             <div class="meta">
-              <span class="tag tag--primary">rea-agents 7.2.0</span>
-              <span class="tag">MIT</span>
+              <span class="tag">rea-agents 7.2.0</span>
               <a class="tag" href="https://github.com/morluto/rea">morluto/rea ↗</a>
             </div>
           </article>
           <article class="engine engine--aapi reveal">
-            <span class="glyph">/aapi · api layer</span>
+            <div class="top"><span class="glyph"><b>/aapi</b> · api layer</span><span class="tag">MIT</span></div>
             <h3>API Anything</h3>
             <p class="role">The requests in between</p>
             <p>Turns any website into callable operations by learning the requests its own frontend
@@ -137,17 +179,16 @@
               <li>Self-healing on site drift</li>
             </ul>
             <div class="meta">
-              <span class="tag tag--warning">api-anything 0.12.0</span>
-              <span class="tag">MIT</span>
+              <span class="tag">api-anything 0.12.0</span>
               <a class="tag" href="https://github.com/goodnight000/api-anything">goodnight000/api-anything ↗</a>
             </div>
           </article>
           <article class="engine engine--ca reveal">
-            <span class="glyph">/ca · observable ui</span>
+            <div class="top"><span class="glyph"><b>/ca</b> · observable ui</span><span class="tag">MIT OR Apache-2.0</span></div>
             <h3>Craft Anything</h3>
             <p class="role">What the user sees</p>
-            <p>Observable-UI study and clean-room rebuild: capture views and states, extract the design
-              system, rebuild with original assets, diff the pixels.</p>
+            <p>Observable-UI study and clean-room rebuild: capture views and states, extract the
+              design system, rebuild with original assets, diff the pixels.</p>
             <ul>
               <li>31 clean-room tools · deep catalog</li>
               <li>Design-system extraction</li>
@@ -155,7 +196,6 @@
             </ul>
             <div class="meta">
               <span class="tag">craft-anything-cli 0.7.0</span>
-              <span class="tag">MIT OR Apache-2.0</span>
               <a class="tag" href="https://github.com/storytold/craft-anything">storytold/craft-anything ↗</a>
             </div>
           </article>
@@ -163,29 +203,27 @@
       </div>
     </section>
 
-    <!-- ================= PIPELINE ================= -->
-    <section class="section-tight">
+    <section class="section" id="pipeline">
       <div class="container">
-        <p class="eyebrow reveal">The /carea pipeline</p>
-        <h2 class="reveal">One command. Three stages. Evidence throughout.</h2>
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>02</b> · The /carea pipeline</p>
+          <h2>One command. Three stages. Evidence throughout.</h2>
+        </div>
         <div class="pipeline reveal">
           <div class="stage">
             <p class="num">STAGE 1</p><p class="cmd">/rea</p>
             <h3>Internal analysis</h3>
             <p>Dissect the target's code and runtime behaviour; every claim carries an evidence ID.</p>
-            <span class="arrow" aria-hidden="true">→</span>
           </div>
           <div class="stage">
             <p class="num">STAGE 2</p><p class="cmd">/aapi + /ca</p>
             <h3>API &amp; UI study</h3>
             <p>Extract the API contract and study the observable UI — study only, no auto-build.</p>
-            <span class="arrow" aria-hidden="true">→</span>
           </div>
           <div class="stage">
             <p class="num">AIRLOCK</p><p class="cmd">carea lint</p>
             <h3>Checked handoff</h3>
             <p>Versioned handoff schema and airlock gates replace honor-system clean-room claims.</p>
-            <span class="arrow" aria-hidden="true">→</span>
           </div>
           <div class="stage">
             <p class="num">STAGE 3</p><p class="cmd">breakdown</p>
@@ -196,68 +234,71 @@
       </div>
     </section>
 
-    <!-- ================= COMMANDS ================= -->
     <section class="section" id="commands">
       <div class="container">
-        <p class="eyebrow reveal">Slash commands</p>
-        <h2 class="reveal">Four skills. Pick your depth.</h2>
-        <p class="sub reveal">Agent skills for Claude Code, Codex and Cursor — run the full pipeline
-          or drop straight into one layer.</p>
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>03</b> · Slash commands</p>
+          <h2>Four skills. Pick your depth.</h2>
+          <p>Agent skills for Claude Code, Codex and Cursor — run the full pipeline or drop
+            straight into one layer.</p>
+        </div>
         <div class="commands">
           <article class="command reveal">
             <span class="slash">/carea</span>
             <div><h3>The orchestrator</h3>
-            <p>Full-stack pipeline: <code>/rea</code> → <code>/aapi</code> + <code>/ca</code> → evidence-grounded
-              breakdown, with opt-in two-team airlock and rebuild modes.</p></div>
+            <p>Full-stack pipeline: <code>/rea</code> → <code>/aapi</code> + <code>/ca</code> →
+              evidence-grounded breakdown, with opt-in two-team airlock and rebuild modes.</p></div>
           </article>
           <article class="command reveal">
             <span class="slash">/rea</span>
             <div><h3>Deep internal investigation</h3>
-            <p>REA-first static/runtime analysis, evidence &amp; unknown tracking, formal verification,
-              AgentEnv export.</p></div>
+            <p>REA-first static/runtime analysis, evidence &amp; unknown tracking, formal
+              verification, AgentEnv export.</p></div>
           </article>
           <article class="command reveal">
             <span class="slash">/aapi</span>
             <div><h3>API-layer extraction</h3>
-            <p>Resolve or learn a site, extract operation schemas and contracts, verify with a real call,
-              heal on drift.</p></div>
+            <p>Resolve or learn a site, extract operation schemas and contracts, verify with a
+              real call, heal on drift.</p></div>
           </article>
           <article class="command reveal">
             <span class="slash">/ca</span>
             <div><h3>Observable UI &amp; clean-room rebuild</h3>
-            <p>Craft Anything-first UI study, clean-room rebuild with original assets, pixel-diff checks.</p></div>
+            <p>Craft Anything-first UI study, clean-room rebuild with original assets,
+              pixel-diff checks.</p></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= QUICKSTART ================= -->
-    <section class="section-tight" id="quickstart">
-      <div class="container quickstart">
-        <div>
-          <p class="eyebrow reveal">Quickstart</p>
-          <h2 class="reveal">Running in five minutes.</h2>
-          <ol class="steps reveal">
-            <li><div><h3>Install the engines</h3>
-              <p>REA and API Anything via npm (Node 22+), Craft Anything from its official releases.</p></div></li>
-            <li><div><h3>Install carea</h3>
-              <p>Zero-dependency Python 3.10+ CLI — <code>pip install --no-deps .</code></p></div></li>
-            <li><div><h3>Check everything</h3>
-              <p><code>carea doctor</code> verifies pinned versions, flags newer upstreams and guides missing engines.</p></div></li>
-            <li><div><h3>Point it at a target</h3>
-              <p>Invoke <code>/carea &lt;target&gt;</code> in your agent, or start with a single layer.</p></div></li>
-          </ol>
-        </div>
-        <div class="code-box reveal">
-          <div class="code-head">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>terminal — full-power setup</span>
-            <button class="copy-btn" type="button" data-copy-text="npm install -g rea-agents@7.2.0 api-anything@0.12.0
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="split">
+          <div class="reveal">
+            <p class="eyebrow"><b>04</b> · Quickstart</p>
+            <h2 style="font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:600;letter-spacing:-.03em;line-height:1.14">Running in five minutes.</h2>
+            <ol class="steps">
+              <li><span class="n">1</span><div><h3>Install the engines</h3>
+                <p>REA and API Anything via npm (Node 22+), Craft Anything from its official releases.</p></div></li>
+              <li><span class="n">2</span><div><h3>Install carea</h3>
+                <p>Zero-dependency Python 3.10+ CLI — <code>pip install --no-deps .</code></p></div></li>
+              <li><span class="n">3</span><div><h3>Check everything</h3>
+                <p><code>carea doctor</code> verifies pinned versions, flags newer upstreams and
+                  guides missing engines.</p></div></li>
+              <li><span class="n">4</span><div><h3>Point it at a target</h3>
+                <p>Invoke <code>/carea &lt;target&gt;</code> in your agent, or start with a single layer.</p></div></li>
+            </ol>
+          </div>
+          <div class="code-box reveal">
+            <div class="code-head">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>terminal — full-power setup</span>
+              <button class="copy-btn" type="button" data-copy="npm install -g rea-agents@7.2.0 api-anything@0.12.0
 pip install --no-deps .
 carea doctor
 carea mcp-profile carea-master">copy</button>
-          </div>
-          <pre class="code-pre"><code><span class="c"># 1 · engines (pinned, tested versions)</span>
+            </div>
+            <pre class="code-pre"><code><span class="c"># 1 · engines (pinned, tested versions)</span>
 npm install -g rea-agents@7.2.0 api-anything@0.12.0
 <span class="c">#    + craft-anything-cli 0.7.0 from GitHub releases</span>
 
@@ -272,73 +313,77 @@ carea mcp-profile carea-master
 
 <span class="c"># 5 · in your agent</span>
 <span class="k">/carea</span> <span class="s">https://example.com</span></code></pre>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= MODES ================= -->
-    <section class="section">
+    <section class="section" id="modes">
       <div class="container">
-        <p class="eyebrow reveal">Modes 1–6</p>
-        <h2 class="reveal">A workflow for every target.</h2>
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>05</b> · Modes 1–6</p>
+          <h2>A workflow for every target.</h2>
+        </div>
         <div class="modes">
           <article class="mode reveal"><p class="n">MODE 1</p><h3>Clean-Room UI Rebuild</h3>
             <p>Observable study → original-asset rebuild → pixel-diff parity.</p>
-            <span class="tag tag--success">verified</span></article>
+            <span class="tag tag--ok">verified</span></article>
           <article class="mode reveal"><p class="n">MODE 2</p><h3>Two-Team Clean Room</h3>
             <p>Isolated analyst/builder lanes with airlock-linted handoffs.</p>
-            <span class="tag tag--success">verified</span></article>
+            <span class="tag tag--ok">verified</span></article>
           <article class="mode reveal"><p class="n">MODE 3</p><h3>Deep Verification</h3>
             <p>Atomic dissection and formal checks of binaries and bundles.</p>
-            <span class="tag tag--success">verified</span></article>
+            <span class="tag tag--ok">verified</span></article>
           <article class="mode reveal"><p class="n">MODE 4</p><h3>Private Deep Rebuild</h3>
             <p>Full internal + API + UI breakdown for private targets.</p>
-            <span class="tag tag--success">verified</span></article>
+            <span class="tag tag--ok">verified</span></article>
           <article class="mode reveal"><p class="n">MODE 5</p><h3>Game Rebuild</h3>
             <p>Game targets: assets, state machines, observable play.</p>
-            <span class="tag tag--warning">documented · untested</span></article>
+            <span class="tag tag--warn">documented · untested</span></article>
           <article class="mode reveal"><p class="n">MODE 6</p><h3>Android / Mobile</h3>
             <p>APK analysis and mobile UI study via adb tooling.</p>
-            <span class="tag tag--warning">documented · untested</span></article>
+            <span class="tag tag--warn">documented · untested</span></article>
         </div>
-        <p class="sub reveal" style="margin-top:28px">Full mode chooser and walkthroughs on the
+        <p class="more-link reveal">Full mode chooser and walkthroughs on the
           <a href="modes/">Modes page →</a></p>
       </div>
     </section>
 
-    <!-- ================= COMPATIBILITY ================= -->
-    <section class="section-tight">
+    <section class="section" id="compatibility">
       <div class="container">
-        <p class="eyebrow reveal">Compatibility</p>
-        <h2 class="reveal">Pinned, tested, dated.</h2>
-        <p class="sub reveal">No floating <code>@latest</code>. Every pin below was executed and verified
-          before it shipped; <code>carea doctor</code> warns when upstream moves ahead.</p>
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>06</b> · Compatibility</p>
+          <h2>Pinned, tested, dated.</h2>
+          <p>No floating <code>@latest</code>. Every pin below was executed and verified before it
+            shipped; <code>carea doctor</code> warns when upstream moves ahead.</p>
+        </div>
         <div class="table-wrap reveal">
           <table class="data-table">
             <thead><tr><th>Engine</th><th>Pinned</th><th>Surface</th><th>License</th><th>Status</th></tr></thead>
             <tbody>
               <tr><td>REA</td><td><code>rea-agents@7.2.0</code></td><td>288 MCP tools</td><td>MIT</td>
-                  <td><span class="tag tag--success">verified 2026-12-26</span></td></tr>
+                  <td><span class="tag tag--ok">verified 2026-12-26</span></td></tr>
               <tr><td>API Anything</td><td><code>api-anything@0.12.0</code></td><td>12 MCP tools</td><td>MIT</td>
-                  <td><span class="tag tag--success">verified 2026-12-26</span></td></tr>
+                  <td><span class="tag tag--ok">verified 2026-12-26</span></td></tr>
               <tr><td>Craft Anything</td><td><code>craft-anything-cli 0.7.0</code></td><td>31 clean-room tools</td><td>MIT OR Apache-2.0</td>
-                  <td><span class="tag tag--success">verified 2026-12-26</span></td></tr>
+                  <td><span class="tag tag--ok">verified 2026-12-26</span></td></tr>
               <tr><td>carea</td><td><code>1.5.0</code></td><td>10 CLI commands · schema 1.1.0</td><td>MIT</td>
-                  <td><span class="tag tag--success">25/25 tests</span></td></tr>
+                  <td><span class="tag tag--ok">25/25 tests</span></td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ================= HONEST STATUS ================= -->
-    <section class="section">
+    <section class="section" id="status">
       <div class="container">
-        <p class="eyebrow reveal">Honest status</p>
-        <h2 class="reveal">What it is — and what it is not.</h2>
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>07</b> · Honest status</p>
+          <h2>What it is — and what it is not.</h2>
+        </div>
         <div class="status-grid">
           <article class="status-card status-card--yes reveal">
-            <h3><span class="status-dot status-dot--success"></span> carea is</h3>
+            <h3><span class="dot"></span> carea is</h3>
             <ul>
               <li>A Level-1 orchestration layer: skills, airlock CLI, dual-axis verification</li>
               <li>Zero-dependency Python — runs anywhere Python 3.10+ and Node do</li>
@@ -347,7 +392,7 @@ carea mcp-profile carea-master
             </ul>
           </article>
           <article class="status-card status-card--no reveal">
-            <h3><span class="status-dot status-dot--warning"></span> carea is not</h3>
+            <h3><span class="dot" style="background:var(--amber);box-shadow:0 0 8px rgba(252,211,77,.7)"></span> carea is not</h3>
             <ul>
               <li>Not a merged codebase — zero vendored upstream code, binaries or logos</li>
               <li>Not a legal clean room or OS sandbox — an engineering process aid</li>
@@ -359,32 +404,41 @@ carea mcp-profile carea-master
       </div>
     </section>
 
-    <!-- ================= CREDITS ================= -->
-    <section class="section-tight">
-      <div class="container center">
-        <p class="eyebrow reveal">Standing on shoulders</p>
-        <h2 class="reveal">Built on three open-source engines.</h2>
-        <p class="sub reveal">carea coordinates them; the engines themselves belong to their authors.
-          Full attribution lives in <code>NOTICE</code> and <code>THIRD_PARTY_NOTICES.md</code>.</p>
-        <div class="credits" style="text-align:left">
-          <article class="credit reveal"><p class="who">morluto</p><h3>REA</h3>
-            <p>Internal analysis engine.<br><a href="https://github.com/morluto/rea">github.com/morluto/rea ↗</a></p></article>
-          <article class="credit reveal"><p class="who">goodnight000</p><h3>API Anything</h3>
-            <p>API-layer extraction engine.<br><a href="https://github.com/goodnight000/api-anything">github.com/goodnight000/api-anything ↗</a></p></article>
-          <article class="credit reveal"><p class="who">storytold · ArtCraft Team</p><h3>Craft Anything</h3>
-            <p>Observable-UI engine.<br><a href="https://github.com/storytold/craft-anything">github.com/storytold/craft-anything ↗</a></p></article>
+    <section class="section" id="credits">
+      <div class="container">
+        <div class="sec-head center reveal">
+          <p class="eyebrow"><b>08</b> · Standing on shoulders</p>
+          <h2>Built on three open-source engines.</h2>
+          <p>carea coordinates them; the engines themselves belong to their authors. Full
+            attribution lives in <code>NOTICE</code> and <code>THIRD_PARTY_NOTICES.md</code>.</p>
+        </div>
+        <div class="credits">
+          <a class="credit reveal" href="https://github.com/morluto/rea">
+            <p class="who">morluto</p><h3>REA</h3>
+            <p>Internal analysis engine — binaries, bundles, evidence.</p>
+            <span class="go">github.com/morluto/rea ↗</span></a>
+          <a class="credit reveal" href="https://github.com/goodnight000/api-anything">
+            <p class="who">goodnight000</p><h3>API Anything</h3>
+            <p>API-layer extraction engine — websites into operations.</p>
+            <span class="go">github.com/goodnight000/api-anything ↗</span></a>
+          <a class="credit reveal" href="https://github.com/storytold/craft-anything">
+            <p class="who">storytold · ArtCraft Team</p><h3>Craft Anything</h3>
+            <p>Observable-UI engine — study, rebuild, pixel-diff.</p>
+            <span class="go">github.com/storytold/craft-anything ↗</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ================= CTA ================= -->
-    <section class="container">
-      <div class="cta reveal">
-        <h2>Break it down.<br>Build it better.</h2>
-        <p>Clone carea, run <code>carea doctor</code>, and point <code>/carea</code> at your first target.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="https://github.com/ImAhmedZarir/carea">Get carea on GitHub →</a>
-          <a class="btn btn-secondary" href="docs/">Read the docs</a>
+    <section class="section">
+      <div class="container">
+        <div class="cta reveal">
+          <h2>Break it down. Build it better.</h2>
+          <p>Clone carea, run <code>carea doctor</code>, and point <code>/carea</code> at your
+            first target.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/ImAhmedZarir/carea">Get carea on GitHub</a>
+            <a class="btn btn-secondary" href="docs/">Read the docs</a>
+          </div>
         </div>
       </div>
     </section>
@@ -393,14 +447,12 @@ carea mcp-profile carea-master
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <a class="brand-link" href="./">
-            <span class="brand-mark"><img src="assets/carea.png" alt="carea logo" width="26" height="26"></span>
-            carea
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <img src="assets/carea.png" alt="carea logo" width="24" height="24"> carea
           </a>
-          <p class="muted" style="margin-top:16px;max-width:38ch">Craft And Reverse Engineer Everything.
-            An independent, unofficial orchestration layer by
-            <a href="https://github.com/ImAhmedZarir">Ahmed Ishtiaque Zarir</a>.</p>
+          <p>Craft And Reverse Engineer Everything. An independent, unofficial
+            orchestration layer by <a href="https://github.com/ImAhmedZarir">Ahmed Ishtiaque Zarir</a>.</p>
         </div>
         <div><h4>Site</h4><ul>
           <li><a href="modes/">Modes 1–6</a></li>
@@ -426,7 +478,6 @@ carea mcp-profile carea-master
       </div>
     </div>
   </footer>
-
   <script src="app.js" defer></script>
 </body>
 </html>
