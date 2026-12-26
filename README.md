@@ -43,7 +43,7 @@
 
 1. **Install REA (`rea-agents`, MIT)** — requires Node.js `^22.23.4 || ^24.22.1 || >=26.12.1`:
    ```bash
-   npm install -g rea-agents@6.10.1
+   npm install -g rea-agents@7.2.0
    rea --version && rea doctor
    ```
 2. **Install Craft Anything (`craft-anything-cli`, MIT OR Apache-2.0)** *(early alpha)*:  
@@ -72,19 +72,19 @@ Use when dissecting a binary, APK/Flutter app, firmware image, PCAP, or JS/Elect
 ```bash
 # Inspect full-power REA MCP config (hot-cold + raised ASAR/matching limits across all 19 families)
 carea mcp-profile rea-master
-# Or configure BOTH full-power REA (237+ tools) and Craft Anything Deep (322 tools) at once:
+# Or configure BOTH full-power REA (288 MCP tools (REA 7.2.0)) and Craft Anything Deep (deep catalog) at once:
 carea mcp-profile carea-master
 ```
 In your agent prompt, invoke `/rea`: run 5-Layer atomic dissection (`inspect_byte_entropy`, `open_binary`, `analyze_javascript_application`, `inspect_artifact`, `inspect_android_package`), track gaps with `record_unknown`, and verify or export via `verify_reconstruction` / `export_environment_bundle`.  
 Guide: [`docs/workflows/binary-parity-rebuild.md`](docs/workflows/binary-parity-rebuild.md).
 
-### Quickstart B — `/ca` (Mode 1: Clean-Room UI Rebuild or `--deep` 322-Tool Inspection)
+### Quickstart B — `/ca` (Mode 1: Clean-Room UI Rebuild or `--deep` Inspection)
 Use when extracting 1:1 design systems / recreating UIs cleanly or running full 17-toolset Craft Anything analysis (`ca-deep-full`):
 ```bash
 # Serve the sample target locally
 python examples/sample-target/server.py --port 4173
 
-# Inspect Craft Anything Clean-Room profile (30 tools) or full 322-tool Deep profile:
+# Inspect Craft Anything Clean-Room profile (31 tools on 0.7.0) or full deep-catalog Deep profile:
 carea mcp-profile ca-clean-room
 carea mcp-profile ca-deep-full
 ```
@@ -121,8 +121,8 @@ Guide: [`docs/workflows/two-team-clean-room.md`](docs/workflows/two-team-clean-r
 | **2. Two-Team Clean Room** | `two-team-process` | `/carea` | Process aid (`airlock/`) | Hidden state machines/APIs require REA -> Airlock -> CA + Dual Parity |
 | **3. Deep Investigation / AgentEnv** | `deep-verification` | `/rea` | N/A | Forensics, `verify_reconstruction`, capture diffs, or AgentEnv export |
 | **4. Private Deep Rebuild** | `private-deep-rebuild` | `/carea` | **NO** (`deep_private: true`) | First-party/authorized migration combining REA + CA `--deep` (prints loud non-clean-room banner) |
-| **5. Game Rebuild Path** | `game-rebuild` | `/carea` / `/ca` | Only without `game_*` / `--deep` | Recreating mechanics in Unity/Unreal/Godot with generated assets (`game_*` extraction is Deep-only; no asset copying) |
-| **6. Android / Mobile App Path** | `android-mobile` | `/carea` | Only across Airlock | Pairing REA `android`/`apktool`/`flutter`/`frida` logic with CA `adb` screenshots |
+| **5. Game Rebuild Path** *(documented, untested end-to-end)* | `game-rebuild` | `/carea` / `/ca` | Only without `game_*` / `--deep` | Recreating mechanics in Unity/Unreal/Godot with generated assets (`game_*` extraction is Deep-only; no asset copying) |
+| **6. Android / Mobile App Path** *(documented, untested end-to-end)* | `android-mobile` | `/carea` | Only across Airlock | Pairing REA `android`/`apktool`/`flutter`/`frida` logic with CA `adb` screenshots |
 
 Detailed walkthroughs: [`docs/workflows/private-deep-game-mobile.md`](docs/workflows/private-deep-game-mobile.md).
 
@@ -130,7 +130,7 @@ Detailed walkthroughs: [`docs/workflows/private-deep-game-mobile.md`](docs/workf
 
 ## Honest Status & Known Limits
 
-- **Upstream alpha maturity:** `craft-anything-cli` is explicitly **early alpha**; tool availability (`322` commands in `0.6.0`, `303` engine tools / `320` total in `0.6.1`) and CLI flags can shift across releases.
+- **Upstream alpha maturity:** `craft-anything-cli` is explicitly **early alpha**; tool availability (REA `7.2.0`: `288` MCP tools / `231` CLI commands, verified 2026-12-26; Craft Anything `0.7.0`: `31` clean-room MCP tools, verified 2026-12-26) and CLI flags can shift across releases.
 - **Verification ceiling:** Parity checks are only as strong as upstream evidence (`verify_reconstruction` checks only declared finite claims in its `specification`, never global equivalence).
 - **Heuristic airlock:** `carea airlock-lint` catches common structural leaks (code fences, asm, hex dumps, minified JS, base64, assets, secrets, `analyst-evidence/` paths, long prose) and NEVER proves zero leakage. Human review and Topology `(b)` separation remain essential (`docs/threat-model.md`).
 - **Build-host observation bounds:** See [`docs/upstream-facts.md`](docs/upstream-facts.md) and [`docs/AUDIT.md`](docs/AUDIT.md) for what was executed on the build host vs verified only from pinned upstream source (`rea` CLI execution was unrun on the build host because Node.js `>=22` was absent).
