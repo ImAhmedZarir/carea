@@ -154,8 +154,8 @@ class TestCareaCliCore(unittest.TestCase):
             self.assertIn("--all-tools", master["mcpServers"]["craft-anything"]["args"])
             self.assertIn("uefi", build_mcp_profile("rea-all-families")["mcpServers"]["rea"]["env"]["REA_MCP_TOOL_FAMILIES"])
             self.assertEqual(build_mcp_profile("ca-deep-full")["mcpServers"]["craft-anything"]["args"], ["mcp", "--deep", "--all-tools"])
-            self.assertEqual(build_mcp_profile("api")["mcpServers"]["api-anything"]["args"], ["-y", "api-anything@0.12.0", "mcp"])
-            self.assertIn("--allow-writes", build_mcp_profile("api-writes")["mcpServers"]["api-anything"]["args"])
+            self.assertEqual(build_mcp_profile("aapi")["mcpServers"]["api-anything"]["args"], ["-y", "api-anything@0.12.0", "mcp"])
+            self.assertIn("--allow-writes", build_mcp_profile("aapi-writes")["mcpServers"]["api-anything"]["args"])
 
             cfg = Path(td) / "client.json"
             with self.assertRaises(PermissionError):

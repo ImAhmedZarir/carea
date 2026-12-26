@@ -104,7 +104,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # mcp-profile
     p_mcp = sub.add_parser("mcp-profile", help="Print (or safely merge with diff confirmation) MCP profile snippets")
-    p_mcp.add_argument("preset", help="Preset name (e.g. carea-master, rea-master, rea-all-families, rea-hot-cold, ca-deep-full, ca-clean-room, aa, api-writes)")
+    p_mcp.add_argument("preset", help="Preset name (e.g. carea-master, rea-master, rea-all-families, rea-hot-cold, ca-deep-full, ca-clean-room, aa, aapi-writes)")
     p_mcp.add_argument("--apply", type=Path, default=None, help="Target JSON config file to patch after showing diff")
     p_mcp.add_argument("--server-name", default=None)
     p_mcp.add_argument("--yes", action="store_true", help="Apply printed diff non-interactively")

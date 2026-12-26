@@ -265,7 +265,7 @@ def run_doctor(
     else:
         api_info["notes"].append(
             f"api-anything not found on PATH (recommended: npm install -g api-anything@{api_spec['recommended']}, "
-            f"or use npx -y api-anything@{api_spec['recommended']} mcp via `carea mcp-profile api`)"
+            f"or use npx -y api-anything@{api_spec['recommended']} mcp via `carea mcp-profile aapi`)"
         )
 
     # Latest-version check (best-effort; silent offline) + missing-engine guidance.
