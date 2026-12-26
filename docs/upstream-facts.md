@@ -108,3 +108,15 @@ Every external engine version, tool name, tool family, CLI flag, and environment
 | REA JS analysis end-to-end + carea spec-draft consumption | README quickstart, AUDIT | `analyze-javascript-application examples/sample-target` exit 0, sealed evidence bundle | `7.2.0` | `VERIFIED` |
 | Craft Anything clean-room: 31 MCP tools, `clean_room: true` | README, matrix | `craft-anything-cli doctor` + `mcp --clean-room` `core_session_show` | `0.7.0` | `VERIFIED` |
 | Canonical counts replace 230+/237+/264 (REA) and 303/320/322 (CA) marketing figures | README, skills, site | This section is the single dated source | `7.2.0` / `0.7.0` | `VERIFIED` |
+
+---
+
+## 5. API Anything (`goodnight000/api-anything`) — Added in carea 1.5.0
+
+| Claim | Where used in `carea` | Verified how | Verified version | Status |
+| --- | --- | --- | --- | --- |
+| `api-anything --version` -> `0.12.0` | `compat/matrix.json`, `carea doctor`, `skills/api/` | Executed `npx -y api-anything@0.12.0 --version` on Node v24.22.1 (2026-12-26) | `0.12.0` | `VERIFIED` |
+| MCP server lists 12 tools (`list_sites`, `find_sites`, `find_context`, `list_operations`, `call_operation`, `call_batch`, `run_program`, `get_result`, `get_job`, `site_status`, `login`, `learn_site`) | `skills/api/SKILL.md`, `carea mcp-profile api` | Live stdio MCP handshake + `tools/list` against `api-anything mcp` (2026-12-26) | `0.12.0` | `VERIFIED` |
+| Bundled site catalog + `resolve` candidate matching | `skills/api/`, README Quickstart C | `api-anything sites` enumerated catalog; `call https://news.ycombinator.com` returned candidate operations (`hacker-news frontPage`/`listStories`) | `0.12.0` | `VERIFIED` |
+| Live operation data fetch (`call hacker-news frontPage`) | `skills/api/` done condition | TLS handshake failed through verification host egress proxy (tier-1 error + retry guidance); not a tool defect observed | `0.12.0` | `UNVERIFIED` *(on this host)* |
+| Node.js `>=22.13` requirement; MIT license | `compat/matrix.json`, README install | Upstream README/package metadata (`goodnight000/api-anything`) | `0.12.0` | `VERIFIED` *(docs)* |
