@@ -700,3 +700,26 @@ ${item.sample}</code></pre>
     renderState("partial");
   }
 })();
+
+/* --- redesign v2 additions: reveal-on-scroll, copy buttons, mobile nav --- */
+(() => {
+  "use strict";
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 }) : null;
+  document.querySelectorAll(".reveal").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+  document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(btn.getAttribute("data-copy-text")); }
+      catch (e) { /* clipboard unavailable */ }
+      const old = btn.textContent; btn.textContent = "copied ✓";
+      setTimeout(() => { btn.textContent = old; }, 1600);
+    });
+  });
+  const menuBtn = document.querySelector("[data-nav-toggle]");
+  const nav = document.querySelector(".nav-links");
+  if (menuBtn && nav) menuBtn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+})();
