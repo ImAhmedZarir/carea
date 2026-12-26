@@ -47,9 +47,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("--json", action="store_true")
 
     # doctor
-    p_doc = sub.add_parser("doctor", help="Check rea + craft-anything-cli versions and MCP config profiles")
+    p_doc = sub.add_parser("doctor", help="Check rea + craft-anything-cli + api-anything versions and MCP config profiles")
     p_doc.add_argument("--rea-bin", default=None)
     p_doc.add_argument("--ca-bin", default=None)
+    p_doc.add_argument("--api-bin", default=None)
     p_doc.add_argument("--client-config", type=Path, action="append", default=[])
     p_doc.add_argument("--json", action="store_true")
 
@@ -103,7 +104,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # mcp-profile
     p_mcp = sub.add_parser("mcp-profile", help="Print (or safely merge with diff confirmation) MCP profile snippets")
-    p_mcp.add_argument("preset", help="Preset name (e.g. carea-master, rea-master, rea-all-families, rea-hot-cold, ca-deep-full, ca-clean-room)")
+    p_mcp.add_argument("preset", help="Preset name (e.g. carea-master, rea-master, rea-all-families, rea-hot-cold, ca-deep-full, ca-clean-room, aa, api-writes)")
     p_mcp.add_argument("--apply", type=Path, default=None, help="Target JSON config file to patch after showing diff")
     p_mcp.add_argument("--server-name", default=None)
     p_mcp.add_argument("--yes", action="store_true", help="Apply printed diff non-interactively")
@@ -130,7 +131,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
         if args.command == "doctor":
-            res = run_doctor(rea_bin_override=args.rea_bin, ca_bin_override=args.ca_bin, client_configs=args.client_config)
+            res = run_doctor(rea_bin_override=args.rea_bin, ca_bin_override=args.ca_bin, api_bin_override=args.api_bin, client_configs=args.client_config)
             if args.json:
                 _dump_json(res)
             else:
@@ -142,6 +143,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                     print(f"                   note: {n}")
                 print(f"  [Craft Anything] status={c['status']} version={c['version'] or 'none'} path={c['path'] or 'missing'}")
                 for n in c["notes"]:
+                    print(f"                   note: {n}")
+                a = res["api_anything"]
+                print(f"  [API Anything]   status={a['status']} version={a['version'] or 'none'} path={a['path'] or 'missing'}")
+                for n in a["notes"]:
                     print(f"                   note: {n}")
                 for f in res["mcp_profile_findings"]:
                     print(f"  [{f['severity']}] {f['file']}: {f['message']}")

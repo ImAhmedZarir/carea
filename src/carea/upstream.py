@@ -187,11 +187,13 @@ def run_doctor(
     *,
     rea_bin_override: str | None = None,
     ca_bin_override: str | None = None,
+    api_bin_override: str | None = None,
     client_configs: list[Path] | None = None,
 ) -> dict[str, Any]:
     matrix = load_compat_matrix()
     rea_spec = matrix["engines"]["rea"]
     ca_spec = matrix["engines"]["craft_anything"]
+    api_spec = matrix["engines"]["api_anything"]
 
     node_bin = resolve_executable(os.environ.get("CAREA_NODE_BIN"), ["node"])
     node_ver = None
@@ -247,14 +249,36 @@ def run_doctor(
     else:
         ca_info["notes"].append(f"craft-anything-cli not found on PATH (recommended: {ca_spec['recommended']})")
 
+    api_bin = resolve_executable(
+        api_bin_override or os.environ.get("CAREA_API_BIN"), ["api-anything"]
+    )
+    api_info: dict[str, Any] = {"path": api_bin, "version": None, "status": "missing", "notes": []}
+    if api_bin:
+        rc_v, out_v, err_v = _probe(api_bin, ["--version"])
+        sv = parse_semver(out_v + "\n" + err_v)
+        if rc_v == 0 and sv:
+            api_info["version"] = ".".join(map(str, sv))
+            api_info["status"] = classify_engine_version(api_info["version"], api_spec)
+        else:
+            api_info["status"] = "unsupported"
+            api_info["notes"].append(f"api-anything --version failed cleanly: {(err_v or out_v).strip()[:200]}")
+    else:
+        api_info["notes"].append(
+            f"api-anything not found on PATH (recommended: npm install -g api-anything@{api_spec['recommended']}, "
+            f"or use npx -y api-anything@{api_spec['recommended']} mcp via `carea mcp-profile api`)"
+        )
+
     # Latest-version check (best-effort; silent offline) + missing-engine guidance.
     rea_latest = fetch_latest_version("https://registry.npmjs.org/rea-agents/latest")
     ca_latest = fetch_latest_version("https://api.github.com/repos/storytold/craft-anything/releases/latest")
+    api_latest = fetch_latest_version("https://registry.npmjs.org/api-anything/latest")
     rea_info["latest_upstream"] = rea_latest
     ca_info["latest_upstream"] = ca_latest
+    api_info["latest_upstream"] = api_latest
     for info, name, spec, latest in (
         (rea_info, "REA", rea_spec, rea_latest),
         (ca_info, "Craft Anything", ca_spec, ca_latest),
+        (api_info, "API Anything", api_spec, api_latest),
     ):
         note = update_note(name, info["version"], spec["recommended"], latest)
         if note:
@@ -279,5 +303,6 @@ def run_doctor(
         "matrix_updated_at": matrix["updated_at"],
         "rea": rea_info,
         "craft_anything": ca_info,
+        "api_anything": api_info,
         "mcp_profile_findings": config_findings,
     }
