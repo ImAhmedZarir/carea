@@ -1,6 +1,6 @@
 {
   "name": "carea",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Master reverse engineering orchestrator (/carea, /rea, /ca) uniting 288-tool REA atomic binary/JS/APK analysis + deep-catalog Craft Anything 1:1 UI & deep study + architecture/design breakdown and MCP profiles.",
   "author": {
     "name": "Ahmed Ishtiaque Zarir",
@@ -18,7 +18,8 @@
     "design-extraction",
     "apk-analysis",
     "clean-room",
-    "orchestration"
+    "orchestration",
+    "api-anything"
   ],
   "skills": [
     "skills/carea/",
