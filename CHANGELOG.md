@@ -7,7 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Changed
-- **Webpage redesigned from scratch:** new premium dark design system (`site/styles.css`), rebuilt homepage (hero, three-engine showcase, pipeline, slash commands, quickstart, modes, compatibility, honest status, credits), reveal-on-scroll/copy/mobile-nav behaviours. Subpages (modes/cli/docs/portfolio) restyled through the same design system. Previous design archived under `archive/` for restore/comparison.
+- **Webpage redesigned (v3, all pages):** one coherent design system (`site/styles.css` — near-black, hairline borders, single accent, Inter + JetBrains Mono) applied by rewriting every page's markup (home, modes, cli, docs, portfolio) with shared header/footer; no compatibility-layer restyling. New homepage hero with pipeline product panel, modes explorer, CLI command inspector, docs client-setup tabs. Screenshot-verified at 1440px and 390px (headless Chromium): zero horizontal overflow on all pages. Previous designs archived under `archive/`.
 
 ## [1.5.0] - 2026-12-26
 
