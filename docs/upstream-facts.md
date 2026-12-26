@@ -99,3 +99,12 @@ Every external engine version, tool name, tool family, CLI flag, and environment
 | `.claude-plugin/plugin.json` fields (`name`, `version`, `description`, `author`, `repository`, `license`, `keywords`, `skills`, `icon`) | `.claude-plugin/plugin.json` | Inspected `rea-agents-6.10.1` & local `6.8.0` `.claude-plugin/plugin.json` (excluding `mcpServers`, since `carea` ships no MCP server) | `6.10.1` / `6.8.0` | `VERIFIED` |
 | `.codex-plugin/plugin.json` fields (`skills`, `interface.{displayName, shortDescription, longDescription, developerName, category, capabilities, defaultPrompt, composerIcon, logo}`) | `.codex-plugin/plugin.json` | Inspected `rea-agents-6.10.1` `.codex-plugin/plugin.json` | `6.10.1` | `VERIFIED` |
 | `.cursor-plugin/plugin.json` fields (`name`, `version`, `description`, `author`, `repository`, `license`, `keywords`, `skills`, `logo`) | `.cursor-plugin/plugin.json` | Inspected `rea-agents-6.10.1` `.cursor-plugin/plugin.json` | `6.10.1` | `VERIFIED` |
+
+## 5. Execution-Verified Update — 2026-12-26
+
+| Claim | Where used | Evidence | Version | Status |
+| --- | --- | --- | --- | --- |
+| REA catalog: 288 MCP tools / 231 CLI commands / 6 prompts | README, skills, matrix | `npx -y rea-agents@7.2.0 doctor` catalog counts, Node v24.22.1 | `7.2.0` | `VERIFIED` |
+| REA JS analysis end-to-end + carea spec-draft consumption | README quickstart, AUDIT | `analyze-javascript-application examples/sample-target` exit 0, sealed evidence bundle | `7.2.0` | `VERIFIED` |
+| Craft Anything clean-room: 31 MCP tools, `clean_room: true` | README, matrix | `craft-anything-cli doctor` + `mcp --clean-room` `core_session_show` | `0.7.0` | `VERIFIED` |
+| Canonical counts replace 230+/237+/264 (REA) and 303/320/322 (CA) marketing figures | README, skills, site | This section is the single dated source | `7.2.0` / `0.7.0` | `VERIFIED` |
