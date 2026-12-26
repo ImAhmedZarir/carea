@@ -6,8 +6,8 @@ No. `carea` is an engineering process aid (`DISCLAIMER.md`). `craft-anything-cli
 ### Does `carea` include REA, Craft Anything, or API Anything?
 No. `carea` is an independent Level-1 orchestration pack (`MIT`, `Ahmed Ishtiaque Zarir`). You install `rea` (`rea-agents`, MIT), `craft-anything-cli` (`storytold/craft-anything`, MIT OR Apache-2.0), and `api-anything` (`goodnight000/api-anything`, MIT) separately from their official upstream releases. `carea` checks `compat/matrix.json` at runtime.
 
-### What does the `/api` skill add?
-API-layer extraction: API Anything learns a website's own frontend requests and turns them into callable operations with schemas/OpenAPI contracts, self-healing when the site changes. `/rea` covers internal code, `/api` the API/data layer, `/ca` the observable UI — together the full stack. Use `carea mcp-profile api` (or `api-writes` for write operations).
+### What does the `/aapi` skill add?
+API-layer extraction: API Anything learns a website's own frontend requests and turns them into callable operations with schemas/OpenAPI contracts, self-healing when the site changes. `/rea` covers internal code, `/aapi` the API/data layer, `/ca` the observable UI — together the full stack. Use `carea mcp-profile aapi` (or `aapi-writes` for write operations).
 
 ### Why did `carea init` create 4 directories (`analyst-evidence/`, `airlock/`, `builder-workspace/`, `verification/`)?
 Separating raw analysis outputs (`analyst-evidence/`), sanitized behavioral specifications (`airlock/`), clean rebuild source code (`builder-workspace/`), and dual-axis verification (`verification/`) prevents accidental file reads and allows `carea isolation-check` and `carea airlock-lint` to verify boundaries mechanically.

@@ -115,8 +115,8 @@ Every external engine version, tool name, tool family, CLI flag, and environment
 
 | Claim | Where used in `carea` | Verified how | Verified version | Status |
 | --- | --- | --- | --- | --- |
-| `api-anything --version` -> `0.12.0` | `compat/matrix.json`, `carea doctor`, `skills/api/` | Executed `npx -y api-anything@0.12.0 --version` on Node v24.22.1 (2026-12-26) | `0.12.0` | `VERIFIED` |
-| MCP server lists 12 tools (`list_sites`, `find_sites`, `find_context`, `list_operations`, `call_operation`, `call_batch`, `run_program`, `get_result`, `get_job`, `site_status`, `login`, `learn_site`) | `skills/api/SKILL.md`, `carea mcp-profile api` | Live stdio MCP handshake + `tools/list` against `api-anything mcp` (2026-12-26) | `0.12.0` | `VERIFIED` |
-| Bundled site catalog + `resolve` candidate matching | `skills/api/`, README Quickstart C | `api-anything sites` enumerated catalog; `call https://news.ycombinator.com` returned candidate operations (`hacker-news frontPage`/`listStories`) | `0.12.0` | `VERIFIED` |
-| Live operation data fetch (`call hacker-news frontPage`) | `skills/api/` done condition | TLS handshake failed through verification host egress proxy (tier-1 error + retry guidance); not a tool defect observed | `0.12.0` | `UNVERIFIED` *(on this host)* |
+| `api-anything --version` -> `0.12.0` | `compat/matrix.json`, `carea doctor`, `skills/aapi/` | Executed `npx -y api-anything@0.12.0 --version` on Node v24.22.1 (2026-12-26) | `0.12.0` | `VERIFIED` |
+| MCP server lists 12 tools (`list_sites`, `find_sites`, `find_context`, `list_operations`, `call_operation`, `call_batch`, `run_program`, `get_result`, `get_job`, `site_status`, `login`, `learn_site`) | `skills/aapi/SKILL.md`, `carea mcp-profile aapi` | Live stdio MCP handshake + `tools/list` against `api-anything mcp` (2026-12-26) | `0.12.0` | `VERIFIED` |
+| Bundled site catalog + `resolve` candidate matching | `skills/aapi/`, README Quickstart C | `api-anything sites` enumerated catalog; `call https://news.ycombinator.com` returned candidate operations (`hacker-news frontPage`/`listStories`) | `0.12.0` | `VERIFIED` |
+| Live operation data fetch (`call hacker-news frontPage`) | `skills/aapi/` done condition | TLS handshake failed through verification host egress proxy (tier-1 error + retry guidance); not a tool defect observed | `0.12.0` | `UNVERIFIED` *(on this host)* |
 | Node.js `>=22.13` requirement; MIT license | `compat/matrix.json`, README install | Upstream README/package metadata (`goodnight000/api-anything`) | `0.12.0` | `VERIFIED` *(docs)* |

@@ -53,14 +53,14 @@ craft-anything-cli capabilities
 ### Step C — Install API Anything (`goodnight000/api-anything`)
 
 Official source: <https://github.com/goodnight000/api-anything> *(MIT)* — carea's
-API/data-layer engine (`/api` skill). Requires Node.js `>=22.13`:
+API/data-layer engine (`/aapi` skill). Requires Node.js `>=22.13`:
 
 ```bash
 npm install -g api-anything@0.12.0
 api-anything --version
 api-anything sites
 # Or zero-install via carea's MCP preset:
-carea mcp-profile api
+carea mcp-profile aapi
 ```
 
 ---

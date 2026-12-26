@@ -28,7 +28,7 @@
 - **Autonomous reverse-engineer-only pipeline (`/carea <target>`) plus specialized skills** across `.claude-plugin/`, `.codex-plugin/`, and `.cursor-plugin/`:
   - [`/carea`](skills/carea/SKILL.md): Runs **Stage 1 (`/rea`) -> Stage 2 (`/ca` observable study only, NO auto-build) -> Stage 3** full breakdown ([`full-breakdown.md`](templates/full-breakdown.template.md), [`architecture.md`](templates/architecture-report.template.md), [`design-system.md`](templates/design-system.template.md)), plus opt-in Two-Team Airlock Mode 2 and rebuild modes.
   - [`/rea`](skills/rea/SKILL.md): REA-first static/runtime investigation, `ev_...` / `unk_...` evidence tracking, formal verification, and AgentEnv export.
-  - [`/api`](skills/api/SKILL.md): API Anything-first API-layer extraction — turn any website into callable operations, learn its frontend requests, extract real API contracts, heal on site changes.
+  - [`/aapi`](skills/aapi/SKILL.md): API Anything-first API-layer extraction — turn any website into callable operations, learn its frontend requests, extract real API contracts, heal on site changes.
   - [`/ca`](skills/ca/SKILL.md): Craft Anything-first observable UI study, clean-room rebuild, visual pixel diffs, and original asset generation.
 - **Zero-dependency Python 3.10+ stdlib CLI (`carea`):** Replaces honor-system clean-room claims with real checks (`init`, `doctor`, `validate-handoff`, `airlock-lint`, `airlock-sign`, `isolation-check`, `spec-draft`, `parity-report`, `return-feedback`, `mcp-profile`).
 - **Dual-axis parity & versioned handoff schema (`1.1.0`, `1.0.0`-compatible):** Maps CA visual/walkthrough checks alongside REA behavioral/structural verification (`schemas/carea-handoff.schema.json`).
@@ -97,16 +97,16 @@ carea mcp-profile ca-deep-full
 In your agent prompt, invoke `/ca` against `http://127.0.0.1:4173/`: verify `core_session_show` reports `clean_room: true`, capture views with `web_site_open` -> `web_site_capture` -> `web_page_states_capture`, rebuild cleanly, and check UI likeness with `rebuild_check` and `web_pixels_compare`.  
 Guide: [`docs/workflows/clean-room-ui-rebuild.md`](docs/workflows/clean-room-ui-rebuild.md).
 
-### Quickstart C — `/api` (API-Layer Extraction)
+### Quickstart C — `/aapi` (API-Layer Extraction)
 Use when the target's data/API contract is the prize — what the site's own frontend calls, as callable operations:
 ```bash
-carea mcp-profile api            # API Anything MCP (12 tools); api-writes adds write operations
+carea mcp-profile aapi            # API Anything MCP (12 tools); aapi-writes adds write operations
 api-anything resolve https://example.com/search?q=cats
 api-anything call <site> <op> k=v
 api-anything learn 'https://example.com/search?q={q}' --args q=cats --args2 q=dogs
 api-anything verify --strict    # re-check operations; heal <site> <op> on drift
 ```
-In your agent prompt, invoke `/api`: resolve or learn the site, extract operation schemas/OpenAPI contract, verify with a real call, and cite `[AA OP]` evidence in the breakdown.
+In your agent prompt, invoke `/aapi`: resolve or learn the site, extract operation schemas/OpenAPI contract, verify with a real call, and cite `[AA OP]` evidence in the breakdown.
 
 ### Quickstart D — `/carea` (Mode 2: Two-Team Clean Room + Airlock CLI)
 Use when internal state machines or HTTP contracts must inform a separate clean rebuild:

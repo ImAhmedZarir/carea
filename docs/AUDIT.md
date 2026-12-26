@@ -92,7 +92,7 @@ Run on Linux x86_64, Python 3.12.3, Node v24.22.1:
 - **Honest gap:** live `call hacker-news frontPage` data fetch failed with a
   TLS handshake error through this host's egress proxy — catalog/resolve/MCP
   paths verified, live site data unverified on this host.
-- **Integration:** `/api` skill + playbook, `api`/`api-writes` MCP presets,
+- **Integration:** `/aapi` skill + playbook, `aapi`/`aapi-writes` MCP presets,
   `carea-master` now three-server, `carea doctor` api_anything check +
   latest-version lookup, compat matrix pin `0.12.0`, credits in NOTICE /
   THIRD_PARTY_NOTICES / README / site.
