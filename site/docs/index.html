@@ -1,247 +1,201 @@
 <!doctype html>
-<html lang="en" class="dark" suppressHydrationWarning>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <title>Compatibility Matrix &amp; Coexistence | carea Docs</title>
-  <meta name="description" content="Verified compatibility matrix for REA 6.8.0–7.2.0, Craft Anything 0.6.0–0.7.0, and API Anything 0.12.0, MCP schema profile guidance, and Claude/Codex/Cursor coexistence rules.">
-  <meta name="keywords" content="carea compatibility, upstream-facts, rea-agents 7.2.0, craft-anything-cli 0.7.0, api-anything 0.12.0, goodnight000, hot-cold MCP profile, Claude Codex Cursor coexistence, reverse engineering orchestration">
+  <meta name="theme-color" content="#060607">
+  <title>Compatibility & Coexistence | carea Docs</title>
+  <meta name="description" content="carea compatibility ledger: pinned, execution-verified versions of REA 7.2.0, API Anything 0.12.0 and Craft Anything 0.7.0, context-budget profiles and Claude Code / Codex / Cursor setup.">
+  <meta name="keywords" content="carea compatibility, rea-agents 7.2.0, api-anything 0.12.0, craft-anything-cli 0.7.0, MCP profiles, claude code, codex, cursor setup">
   <meta name="author" content="Ahmed Ishtiaque Zarir">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://imahmedzarir.github.io/carea/docs/">
   <link rel="icon" type="image/png" href="../assets/carea.png">
   <link rel="manifest" href="../site.webmanifest">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Compatibility &amp; Coexistence — carea">
-  <meta property="og:description" content="Lean MCP schema budgets, verified upstream runtime checks, and non-conflicting multi-client setup for REA and Craft Anything.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compatibility & Coexistence | carea Docs">
+  <meta property="og:description" content="carea compatibility ledger: pinned, execution-verified versions of REA 7.2.0, API Anything 0.12.0 and Craft Anything 0.7.0, context-budget profiles and Claude Code / Codex / Cursor setup.">
   <meta property="og:url" content="https://imahmedzarir.github.io/carea/docs/">
   <meta property="og:image" content="https://imahmedzarir.github.io/carea/assets/carea.png">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Compatibility & Coexistence | carea Docs">
+  <meta name="twitter:description" content="carea compatibility ledger: pinned, execution-verified versions of REA 7.2.0, API Anything 0.12.0 and Craft Anything 0.7.0, context-budget profiles and Claude Code / Codex / Cursor setup.">
+  <meta name="twitter:image" content="https://imahmedzarir.github.io/carea/assets/carea.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-  <script>(function(){try{var t=localStorage.getItem("theme")||"dark";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){document.documentElement.classList.add("dark");}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "carea Compatibility Matrix, MCP Budgets, and Client Coexistence",
+    "headline": "carea Compatibility & Coexistence",
     "url": "https://imahmedzarir.github.io/carea/docs/",
-    "author": { "@type": "Person", "name": "Ahmed Ishtiaque Zarir" }
+    "author": { "@type": "Person", "name": "Ahmed Ishtiaque Zarir", "url": "https://github.com/ImAhmedZarir" }
   }
   </script>
 </head>
-<body data-root-prefix="../">
+<body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <header class="site-header glass">
+  <header class="site-header">
     <div class="container header-inner">
-      <div class="flex items-center gap-4 min-w-0">
-        <a class="brand-link" href="../">
-          <span class="brand-mark"><img src="../assets/carea.png" alt="carea emblem" width="18" height="18"></span>
-          <span>carea</span>
-          <span class="brand-sep">/</span>
-          <span class="brand-ver">docs</span>
-        </a>
-        <nav class="nav-links" aria-label="Primary">
-          <a class="nav-link" href="../">Overview</a>
-          <a class="nav-link" href="../modes/">Modes</a>
-          <a class="nav-link" href="../cli/">CLI &amp; Schema</a>
-          <a class="nav-link" href="./" aria-current="page">Docs</a>
-          <a class="nav-link" href="../portfolio/">Portfolio</a>
-        </nav>
-      </div>
+      <a class="brand" href="../" aria-label="carea home">
+        <img src="../assets/carea.png" alt="carea logo" width="24" height="24">
+        carea <span class="ver">v1.5.0</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../modes/">Modes</a>
+        <a href="../cli/">CLI</a>
+        <a href="../docs/" aria-current="page">Docs</a>
+        <a href="../portfolio/">Case study</a>
+      </nav>
       <div class="header-actions">
-        <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open command search (Ctrl+K)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span class="cmd-label">Search docs…</span>
-          <kbd class="kbd cmd-label">⌘K</kbd>
-        </button>
-        <a class="btn btn-ghost btn-icon" href="https://github.com/ImAhmedZarir/carea" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-        </a>
-        <button class="btn btn-ghost btn-icon" type="button" data-theme-toggle aria-label="Switch color theme">
-          <svg data-icon-sun width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg data-icon-moon width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" style="display:none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-        <button class="btn btn-ghost btn-icon mobile-menu-btn" type="button" data-mobile-menu-open aria-label="Open navigation menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
-        </button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/ImAhmedZarir/carea">GitHub ↗</a>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">☰</button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="hero-wrap">
-      <div class="hero-bg bg-grid" aria-hidden="true"></div>
-      <div class="hero-bg glow-primary" aria-hidden="true"></div>
-      <div class="container hero-content" style="padding-block:3rem;">
-        <div class="eyebrow">Upstream Verification Ledger</div>
-        <h1 class="page-h1 mt-2">Compatibility &amp; Coexistence</h1>
-        <p class="lead mt-3">
-          Generated from <code>compat/matrix.json</code> with transparent separation between verified local binaries, live MCP calls, and remote upstream source checks.
-        </p>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow"><b>Docs</b> · Compatibility &amp; coexistence</p>
+        <h1>Upstream verification ledger</h1>
+        <p class="lead">Generated from <code>compat/matrix.json</code>, with transparent separation
+          between <strong>verified local execution</strong>, live MCP calls, and remote upstream
+          checks. Every pin below was run before it shipped.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:64px">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>01</b> · Pinned engines</p>
+          <h2>What carea 1.5.0 is tested against.</h2>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <thead><tr><th>Engine</th><th>Pinned</th><th>Channel</th><th>Key observations</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>REA<br><span class="muted" style="font-weight:400">rea-agents · MIT · morluto</span></td>
+                  <td><code>7.2.0</code></td><td>npm · execution-verified</td>
+                  <td>288 MCP tools / 231 CLI commands (doctor catalog). JS application analysis
+                      end-to-end with sealed evidence bundle. Node ≥ 22 required.</td>
+                  <td><span class="tag tag--ok">verified 2026-12-26</span></td></tr>
+              <tr><td>API Anything<br><span class="muted" style="font-weight:400">api-anything · MIT · goodnight000</span></td>
+                  <td><code>0.12.0</code></td><td>npm · execution-verified</td>
+                  <td>12 MCP tools (list_sites → learn_site). Site resolution verified; live data
+                      fetch unverified on the build host (proxy TLS), documented honestly.</td>
+                  <td><span class="tag tag--ok">verified 2026-12-26</span></td></tr>
+              <tr><td>Craft Anything<br><span class="muted" style="font-weight:400">craft-anything-cli · MIT OR Apache-2.0 · storytold</span></td>
+                  <td><code>0.7.0</code></td><td>GitHub releases · execution-verified</td>
+                  <td>31 clean-room tools, doctor healthy, MCP self-test passed. Early-alpha
+                      maturity notice from upstream.</td>
+                  <td><span class="tag tag--ok">verified 2026-12-26</span></td></tr>
+              <tr><td>carea<br><span class="muted" style="font-weight:400">orchestration · MIT · Ahmed Ishtiaque Zarir</span></td>
+                  <td><code>1.5.0</code></td><td>pip · zero dependencies</td>
+                  <td>10 CLI commands, handoff schema 1.1.0, doctor update-check against npm and
+                      GitHub releases.</td>
+                  <td><span class="tag tag--ok">25/25 tests</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout reveal"><strong>Update policy:</strong> pins never float on
+          <code>@latest</code>. <code>carea doctor</code> checks for newer upstream releases and
+          warns; a pin only moves after the new version is executed and verified.</div>
       </div>
     </section>
 
     <section class="section">
-      <div class="container stack-lg">
-        <div class="table-desktop">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>02</b> · Context budget</p>
+          <h2>Full power without flooding the context window.</h2>
+          <p>MCP profiles keep the initial tool-schema surface small and load depth on demand.
+            <code>carea doctor</code> inspects local client configs and flags heavy profiles
+            before context windows degrade.</p>
+        </div>
+        <div class="table-wrap reveal">
           <table class="data-table">
-            <thead>
-              <tr>
-                <th>Engine</th>
-                <th>Observed Version</th>
-                <th>Verification Channel</th>
-                <th>Key Observations</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Profile</th><th>Initial schemas</th><th>Verdict</th></tr></thead>
             <tbody>
-              <tr>
-                <td><strong>REA</strong><div class="muted tabular" style="font-size:0.75rem;">rea-agents · MIT</div></td>
-                <td class="tabular">7.2.0</td>
-                <td><span class="tag">upstream execution-verified</span></td>
-                <td>264 advertised tool schemas, 19 families, <code>hot-cold</code> + <code>compact</code>/<code>off</code> profiles. <em>Local Node &gt;=22 CLI exec unrun on host.</em></td>
-              </tr>
-              <tr>
-                <td><strong>REA</strong><div class="muted tabular" style="font-size:0.75rem;">session runtime</div></td>
-                <td class="tabular">6.8.0</td>
-                <td><span class="tag tag--success">live MCP server</span></td>
-                <td>Executed <code>binary_session</code>, <code>analyze_javascript_application</code>, and <code>export_evidence_bundle</code> live.</td>
-              </tr>
-              <tr>
-                <td><strong>Craft Anything</strong><div class="muted tabular" style="font-size:0.75rem;">craft-anything-cli</div></td>
-                <td class="tabular">0.6.0</td>
-                <td><span class="tag tag--success">local CLI + live MCP</span></td>
-                <td>288 MCP tools / 231 CLI commands (doctor catalog, verified 2026-12-26); JS analysis end-to-end verified.</td>
-              </tr>
-              <tr>
-                <td><strong>Craft Anything</strong><div class="muted tabular" style="font-size:0.75rem;">v0.7.0</div></td>
-                <td class="tabular">0.7.0</td>
-                <td><span class="tag">GitHub execution-verified</span></td>
-                <td>303 engine tools / 320 total in upstream docs; early alpha maturity notice.</td>
-              </tr>
+              <tr><td>REA hot-cold (recommended)</td><td><code>5 initial</code></td>
+                  <td><span class="tag tag--ok">recommended</span></td></tr>
+              <tr><td>API Anything default</td><td><code>12 tools</code></td>
+                  <td><span class="tag tag--ok">lean</span></td></tr>
+              <tr><td>Craft Anything --clean-room</td><td><code>31 tools</code></td>
+                  <td><span class="tag tag--ok">default</span></td></tr>
+              <tr><td>REA unfiltered full catalog</td><td><code>288 tools</code></td>
+                  <td><span class="tag tag--warn">avoid as initial surface</span></td></tr>
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
 
-        <div class="table-mobile">
-          <div class="mobile-row-card">
-            <div class="flex items-center justify-between"><strong>REA 7.2.0</strong><span class="tag">execution-verified</span></div>
-            <p class="muted mt-2" style="font-size:0.8125rem; margin-bottom:0;">264 schemas, 19 families, Node &gt;=22 required (CLI unrun on host).</p>
-          </div>
-          <div class="mobile-row-card">
-            <div class="flex items-center justify-between"><strong>REA 6.8.0 MCP</strong><span class="tag tag--success">live MCP</span></div>
-            <p class="muted mt-2" style="font-size:0.8125rem; margin-bottom:0;">Verified live in-session with JS analysis and 149 KB export.</p>
-          </div>
-          <div class="mobile-row-card">
-            <div class="flex items-center justify-between"><strong>Craft Anything 0.6.0</strong><span class="tag tag--success">local + MCP</span></div>
-            <p class="muted mt-2" style="font-size:0.8125rem; margin-bottom:0;">31 MCP tools clean-room, doctor healthy, verified 2026-12-26.</p>
-          </div>
-          <div class="mobile-row-card">
-            <div class="flex items-center justify-between"><strong>Craft Anything 0.7.0</strong><span class="tag">execution-verified</span></div>
-            <p class="muted mt-2" style="font-size:0.8125rem; margin-bottom:0;">303 engine tools / 320 total; early alpha.</p>
-          </div>
+    <section class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><b>03</b> · Client setup</p>
+          <h2>Coexistence without skill collisions.</h2>
+          <p>Passing <code>--skill=false</code> and <code>--no-skill</code> lets the upstream
+            engines register their binaries while carea stays your clean, non-colliding skill
+            layer.</p>
         </div>
-
-        <div class="grid-bento">
-          <!-- Lean MCP Footprint Comparison Chart -->
-          <div class="card hairline-top span-6 stack">
-            <div>
-              <div class="eyebrow">Context Budget Discipline</div>
-              <h2 class="h3 mt-2">Advertised Initial Tool Schemas</h2>
-            </div>
-            <div class="stack" style="font-size:0.8125rem;">
-              <div>
-                <div class="flex justify-between"><span><code>REA hot-cold</code> (recommended)</span><span class="tabular">5 initial</span></div>
-                <div style="height:0.5rem; border-radius:9999px; background:var(--muted); margin-top:0.35rem; overflow:hidden;"><div style="width:4%; height:100%; background:var(--chart-2);"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between"><span><code>CA --clean-room</code> (default)</span><span class="tabular">30 tools</span></div>
-                <div style="height:0.5rem; border-radius:9999px; background:var(--muted); margin-top:0.35rem; overflow:hidden;"><div style="width:12%; height:100%; background:var(--chart-1);"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between"><span><code>REA unfiltered full</code> (rejected &gt;=6.10)</span><span class="tabular">288 tools</span></div>
-                <div style="height:0.5rem; border-radius:9999px; background:var(--muted); margin-top:0.35rem; overflow:hidden;"><div style="width:100%; height:100%; background:var(--chart-5);"></div></div>
-              </div>
-            </div>
-            <p class="muted" style="margin-bottom:0; font-size:0.8125rem;">
-              <code>carea doctor</code> inspects local client configs and flags heavy schema profiles before context windows degrade.
-            </p>
-          </div>
-
-          <!-- Client Manifest & Upstream Coexistence Tabs -->
-          <div class="card hairline-top span-6 stack" data-tab-group>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="h3">Client Setup &amp; Coexistence</h2>
-              <div class="tabs" role="tablist" aria-label="Agent clients">
-                <button class="tab-btn" type="button" role="tab" data-tab-target="claude" aria-selected="true">Claude</button>
-                <button class="tab-btn" type="button" role="tab" data-tab-target="codex" aria-selected="false">Codex</button>
-                <button class="tab-btn" type="button" role="tab" data-tab-target="cursor" aria-selected="false">Cursor</button>
-              </div>
-            </div>
-            <div class="code-box" data-tab-panel="claude">
-              <div class="code-head"><span>.claude-plugin/plugin.json · prevent duplicate skills</span></div>
-              <pre class="code-pre"><code>npx rea-agents setup --client claude --skill=false --dry-run
-craft-anything-cli setup --client claude_code --clean-room --no-skill --dry-run</code></pre>
-            </div>
-            <div class="code-box" data-tab-panel="codex" hidden>
-              <div class="code-head"><span>.codex-plugin/plugin.json · skill routing</span></div>
-              <pre class="code-pre"><code>npx rea-agents setup --client codex --skill=false --dry-run
-craft-anything-cli setup --client codex --clean-room --no-skill --dry-run</code></pre>
-            </div>
-            <div class="code-box" data-tab-panel="cursor" hidden>
-              <div class="code-head"><span>.cursor-plugin/plugin.json · MCP separation</span></div>
-              <pre class="code-pre"><code>npx rea-agents setup --client cursor --skill=false --dry-run
-craft-anything-cli setup --client cursor --clean-room --no-skill --dry-run</code></pre>
-            </div>
-            <p class="muted" style="margin-bottom:0; font-size:0.8125rem;">
-              Passing <code>--skill=false</code> and <code>--no-skill</code> lets upstream engines register their binaries while keeping <code>carea</code> as your clean non-colliding skill layer.
-            </p>
-          </div>
+        <div class="tabs" role="tablist" aria-label="Client setup" style="margin-bottom:20px">
+          <button class="tab-btn" type="button" role="tab" data-client-tab="claude" aria-selected="true">Claude Code</button>
+          <button class="tab-btn" type="button" role="tab" data-client-tab="codex" aria-selected="false">Codex</button>
+          <button class="tab-btn" type="button" role="tab" data-client-tab="cursor" aria-selected="false">Cursor</button>
         </div>
+        <div class="code-box reveal">
+          <div class="code-head">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="client-setup-title">Claude Code — .claude-plugin/plugin.json</span>
+            <button class="copy-btn" type="button" id="client-setup-copy" data-copy="">copy</button>
+          </div>
+          <pre class="code-pre"><code id="client-setup-code"></code></pre>
+        </div>
+        <p class="more-link reveal">Full documentation in the repo:
+          <a href="https://github.com/ImAhmedZarir/carea/tree/main/docs">github.com/ImAhmedZarir/carea/docs ↗</a></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div><strong>carea</strong> · Author: Ahmed Ishtiaque Zarir · Independent Level-1 Orchestration</div>
-      <div class="flex flex-wrap gap-4"><a href="../">Overview</a><a href="../modes/">Modes</a><a href="../cli/">CLI</a><a href="../portfolio/">Portfolio</a></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../">
+            <img src="../assets/carea.png" alt="carea logo" width="24" height="24"> carea
+          </a>
+          <p>Craft And Reverse Engineer Everything. An independent, unofficial
+            orchestration layer by <a href="https://github.com/ImAhmedZarir">Ahmed Ishtiaque Zarir</a>.</p>
+        </div>
+        <div><h4>Site</h4><ul>
+          <li><a href="../modes/">Modes 1–6</a></li>
+          <li><a href="../cli/">CLI &amp; schema</a></li>
+          <li><a href="../docs/">Docs</a></li>
+          <li><a href="../portfolio/">Case study</a></li>
+        </ul></div>
+        <div><h4>Engines</h4><ul>
+          <li><a href="https://github.com/morluto/rea">REA — morluto</a></li>
+          <li><a href="https://github.com/goodnight000/api-anything">API Anything — goodnight000</a></li>
+          <li><a href="https://github.com/storytold/craft-anything">Craft Anything — storytold</a></li>
+        </ul></div>
+        <div><h4>Project</h4><ul>
+          <li><a href="https://github.com/ImAhmedZarir/carea">GitHub repo</a></li>
+          <li><a href="https://ahmedzarir.dev">ahmedzarir.dev</a></li>
+          <li><a href="https://github.com/ImAhmedZarir/carea/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/ImAhmedZarir/carea/blob/main/LICENSE">MIT License</a></li>
+        </ul></div>
+      </div>
+      <div class="footer-note">
+        <span>© 2026 Ahmed Ishtiaque Zarir · carea 1.5.0 · MIT</span>
+        <span>Not affiliated with or endorsed by the upstream maintainers.</span>
+      </div>
     </div>
   </footer>
-
-  <div id="cmd-dialog-backdrop" class="overlay-backdrop" data-open="false" aria-hidden="true">
-    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="flex items-center gap-2" style="padding:0.75rem 1rem; border-bottom:1px solid var(--border);">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="muted" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="cmd-search-input" class="input" type="search" style="border:none; background:transparent; padding:0; min-height:2rem;" placeholder="Jump to routes, modes, CLI commands, or actions…">
-        <kbd class="kbd">ESC</kbd>
-      </div>
-      <div id="cmd-results-list" class="cmd-list" role="listbox" aria-label="Command results"></div>
-    </div>
-  </div>
-
-  <div id="mobile-sheet-backdrop" class="mobile-sheet-backdrop" data-open="false" aria-hidden="true">
-    <div class="mobile-sheet pb-safe" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-      <div class="flex items-center justify-between" style="padding-bottom:0.75rem; border-bottom:1px solid var(--border);">
-        <span style="font-weight:600;">carea navigation</span>
-        <button id="mobile-sheet-close" class="btn btn-ghost btn-icon" type="button" aria-label="Close navigation menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <nav class="stack mt-4" aria-label="Mobile links">
-        <a class="btn btn-ghost" style="justify-content:flex-start; width:100%; color:var(--foreground);" href="../">Overview</a>
-        <a class="btn btn-ghost" style="justify-content:flex-start; width:100%; color:var(--foreground);" href="../modes/">Modes 1–6</a>
-        <a class="btn btn-ghost" style="justify-content:flex-start; width:100%; color:var(--foreground);" href="../cli/">CLI &amp; Schema</a>
-        <a class="btn btn-secondary" style="justify-content:flex-start; width:100%;" href="./">Docs &amp; Coexistence</a>
-        <a class="btn btn-ghost" style="justify-content:flex-start; width:100%; color:var(--foreground);" href="../portfolio/">Portfolio &amp; Case Study</a>
-      </nav>
-    </div>
-  </div>
-
-  <script src="../app.js"></script>
+  <script src="../app.js" defer></script>
 </body>
 </html>
