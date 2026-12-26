@@ -2,7 +2,7 @@
 name: ca
 description: >
   Run CA-first 1:1 pro-dev UI forensics, multi-viewport visual/runtime capture, clean-room
-  reconstruction (without binary decompilation under --clean-room), or full 322-tool
+  reconstruction (without binary decompilation under --clean-room), or full deep-catalog
   deep reverse engineering & game/native/Android inspection (under --deep --all-tools)
   using Craft Anything MCP tools and craft-anything-cli. Triggered by /ca or when
   carea Stage 2 observable study is needed.
@@ -13,7 +13,7 @@ metadata:
 
 # Craft Anything (`/ca`) — 1:1 UI Forensics & 322-Tool Full Engine
 
-Coordinate the **entire `craft-anything-cli` (`0.6.x`) engine** across all **17 toolsets / 322 tools** for pixel-exact 1:1 frontend architecture extraction, clean-room UI/game/app reconstruction, or unrestricted `--deep` binary, mobile, and runtime inspection — **zero pre-flight filters, zero vague guesses**.
+Coordinate the **entire `craft-anything-cli` (`0.6.x`) engine** across all **17 toolsets / deep catalog** for pixel-exact 1:1 frontend architecture extraction, clean-room UI/game/app reconstruction, or unrestricted `--deep` binary, mobile, and runtime inspection — **zero pre-flight filters, zero vague guesses**.
 
 ## 0. Binary Paths & Full-Power MCP Profiles
 
@@ -21,7 +21,7 @@ Coordinate the **entire `craft-anything-cli` (`0.6.x`) engine** across all **17 
 - **Shortcut (`ca` / `craft-anything`):** `C:\Users\Admin\.gemini\config\node_modules\.bin\ca.cmd` *(or `craft-anything-cli` on `PATH`)*
 - **MCP Profiles (`carea mcp-profile <preset>`):**
   - **Clean-Room Observable Study / Rebuild (`ca-clean-room`):** `craft-anything-cli mcp --clean-room` *(default Lean 30+ observable/build tools; blocks internal decompilation)*
-  - **Full Unrestricted Power (`ca-deep-full`):** `craft-anything-cli mcp --deep --all-tools` *(exposes ALL 322 tools across all 17 toolsets: `core`, `native`, `apple`, `formats`, `managed`, `android`, `java`, `adb`, `browser`, `javascript`, `runtime`, `frida`, `application`, `database`, `projects`, `setup`, `build`)*
+  - **Full Unrestricted Power (`ca-deep-full`):** `craft-anything-cli mcp --deep --all-tools` *(exposes ALL deep catalog across all 17 toolsets: `core`, `native`, `apple`, `formats`, `managed`, `android`, `java`, `adb`, `browser`, `javascript`, `runtime`, `frida`, `application`, `database`, `projects`, `setup`, `build`)*
   - **Deep Private (`ca-deep-private`):** `craft-anything-cli mcp --deep`
 
 > **Stage Scope Note (`/carea` vs `/ca`):** When `/ca` is invoked under `/carea <target>` Stage 2 (reverse-engineer-only mode), **stop after capture & `core_report_save`** — do NOT run `rebuild_start` or scaffold code unless the user explicitly asks to build. When `/ca` is invoked standalone to build/clone, run the complete `Study -> Build -> Check -> Refine` loop.
@@ -93,7 +93,7 @@ Use ONLY exact Craft Anything tool names below (never mix REA tool names when dr
 
 ### Quick CLI Power Commands
 ```bash
-# Check all 322 tools in Clean-Room vs Deep mode
+# Check all deep catalog in Clean-Room vs Deep mode
 craft-anything-cli capabilities --json
 craft-anything-cli --deep capabilities --json
 
