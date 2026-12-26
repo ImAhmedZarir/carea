@@ -50,6 +50,19 @@ craft-anything-cli capabilities
 
 *(Note: `craft-anything-cli` is the canonical executable name; a `ca` shortcut is only created by some setups and is not guaranteed by standalone archives.)*
 
+### Step C — Install API Anything (`goodnight000/api-anything`)
+
+Official source: <https://github.com/goodnight000/api-anything> *(MIT)* — carea's
+API/data-layer engine (`/api` skill). Requires Node.js `>=22.13`:
+
+```bash
+npm install -g api-anything@0.12.0
+api-anything --version
+api-anything sites
+# Or zero-install via carea's MCP preset:
+carea mcp-profile api
+```
+
 ---
 
 ## 3. Lean MCP Profile Presets (Preventing Tool Bloat)
