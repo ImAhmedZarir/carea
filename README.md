@@ -20,6 +20,12 @@
   <a href="https://imahmedzarir.github.io/carea/portfolio/"><strong>Case Study</strong></a>
 </p>
 
+> **Authorized use only.** Use `carea` only on systems, applications, and
+> content that you own or are explicitly authorized to analyze or rebuild.
+> Respect the licenses and terms of service that apply to the target and to
+> the upstream engines. See [`DISCLAIMER.md`](DISCLAIMER.md) for the full
+> boundary.
+
 ---
 
 ## What `carea` Is — and What It Is Not
